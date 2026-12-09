@@ -9,3 +9,10 @@
 .entries .day-cell { font-weight: 600; width: 1%; }
 .entries tbody.day-group tr[data-row] ~ tr[data-row] .day-cell,
 .entries tbody.day-group tr[data-fixed-minutes] ~ tr[data-row] .day-cell { color: var(--bs-secondary-color); font-weight: 400; }
+
+/* Admin user list: one row per contract, grouped per user */
+.user-table > tbody.user-group { border-top: 2px solid var(--bs-border-color); }
+.user-table .user-cell { vertical-align: top; }
+.user-table tr.contract-past > td:not(.user-cell) { color: var(--bs-secondary-color); font-size: .875em; }
+.user-table .mail-link { color: var(--bs-secondary-color); text-decoration: none; }
+.user-table .mail-link:hover { color: var(--bs-link-color); }

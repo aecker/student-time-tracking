@@ -93,11 +93,24 @@ def admin_users(request):
         )
     rows = []
     for user in users:
-        current = [c for c in user.contracts.all() if c.start_date <= today <= c.end_date]
+        contracts = list(user.contracts.all())
+        current = sorted(
+            (c for c in contracts if c.start_date <= today <= c.end_date), key=lambda c: c.start_date
+        )
+        upcoming = sorted((c for c in contracts if c.start_date > today), key=lambda c: c.start_date)
+        past = sorted((c for c in contracts if c.end_date < today), key=lambda c: c.end_date, reverse=True)
+        lines = (
+            [(c, "current") for c in current]
+            + [(c, "upcoming") for c in upcoming]
+            + [(c, "past") for c in past]
+        )
         rows.append(
             {
                 "user": user,
-                "current": [(c, contract_balance(c, today)) for c in current],
+                "contracts": [
+                    {"contract": c, "status": status, "balance": contract_balance(c, today)}
+                    for c, status in lines
+                ],
             }
         )
     return render(

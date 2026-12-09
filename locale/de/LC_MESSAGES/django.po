@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 14:55+0100\n"
+"POT-Creation-Date: 2026-12-09 15:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: accounts/forms.py:9 templates/accounts/account.html:11
-#: templates/accounts/admin_users.html:26
 msgid "Email"
 msgstr "E-Mail"
 
@@ -104,18 +103,18 @@ msgstr "Matrikelnummer gespeichert."
 msgid "Password changed."
 msgstr "Passwort geändert."
 
-#: accounts/views.py:126
+#: accounts/views.py:139
 msgid ""
 "User created. They can log in with their email and the initial password."
 msgstr ""
 "Benutzer angelegt. Die Anmeldung erfolgt mit der E-Mail-Adresse und dem "
 "Anfangspasswort."
 
-#: accounts/views.py:153 timesheets/views.py:103
+#: accounts/views.py:166 timesheets/views.py:103
 msgid "Saved."
 msgstr "Gespeichert."
 
-#: accounts/views.py:167
+#: accounts/views.py:180
 msgid "Password reset to the initial password."
 msgstr "Passwort auf das Anfangspasswort zurückgesetzt."
 
@@ -300,7 +299,8 @@ msgstr "Monat"
 msgid "Year"
 msgstr "Jahr"
 
-#: exports/pdf.py:65 templates/includes/contract_card.html:12
+#: exports/pdf.py:65 templates/accounts/admin_users.html:27
+#: templates/includes/contract_card.html:12
 msgid "Period"
 msgstr "Zeitraum"
 
@@ -436,6 +436,7 @@ msgid "Reset password"
 msgstr "Passwort zurücksetzen"
 
 #: templates/accounts/admin_user_detail.html:25
+#: templates/accounts/admin_users.html:27
 msgid "Contracts"
 msgstr "Verträge"
 
@@ -498,22 +499,29 @@ msgid "Admins"
 msgstr "Admins"
 
 #: templates/accounts/admin_users.html:27
-msgid "Current contracts"
-msgstr "Aktuelle Verträge"
-
-#: templates/accounts/admin_users.html:27
 msgid "Balance"
 msgstr "Saldo"
 
-#: templates/accounts/admin_users.html:33
+#: templates/accounts/admin_users.html:36
+#, python-format
+msgid "Send email to %(email)s"
+msgstr "E-Mail an %(email)s senden"
+
+#: templates/accounts/admin_users.html:37
 msgid "not set up yet"
 msgstr "noch nicht eingerichtet"
 
-#: templates/accounts/admin_users.html:37
-msgid "until"
-msgstr "bis"
+#: templates/accounts/admin_users.html:43
+#: templates/includes/contract_card.html:6
+msgid "upcoming"
+msgstr "zukünftig"
 
-#: templates/accounts/admin_users.html:42
+#: templates/accounts/admin_users.html:43
+#: templates/includes/contract_card.html:5
+msgid "ended"
+msgstr "beendet"
+
+#: templates/accounts/admin_users.html:54
 msgid "No users found."
 msgstr "Keine Benutzer gefunden."
 
@@ -721,14 +729,6 @@ msgstr ""
 msgid "No active contracts in this week."
 msgstr "Keine aktiven Verträge in dieser Woche."
 
-#: templates/includes/contract_card.html:5
-msgid "ended"
-msgstr "beendet"
-
-#: templates/includes/contract_card.html:6
-msgid "upcoming"
-msgstr "zukünftig"
-
 #: templates/includes/contract_card.html:13
 msgid "Hours per month"
 msgstr "Stunden pro Monat"
@@ -911,7 +911,9 @@ msgstr "Für Korrekturen wenden Sie sich bitte an einen Admin."
 msgid ""
 "This week has not been filled from your weekly template yet. Days that "
 "already have hours stay as they are."
-msgstr "Diese Woche wurde noch nicht aus Ihrer Wochenvorlage befüllt. Tage, an denen schon Stunden eingetragen sind, bleiben unverändert."
+msgstr ""
+"Diese Woche wurde noch nicht aus Ihrer Wochenvorlage befüllt. Tage, an denen "
+"schon Stunden eingetragen sind, bleiben unverändert."
 
 #: templates/timesheets/week.html:37
 msgid "Fill from template"
@@ -1099,13 +1101,21 @@ msgstr[1] "%(count)d Blöcke wurden aus der Vorlage übernommen."
 msgid ""
 "Nothing was added from the template. Days that already have hours are left "
 "as they are."
-msgstr "Aus der Vorlage wurde nichts übernommen. Tage, an denen schon Stunden eingetragen sind, bleiben unverändert."
+msgstr ""
+"Aus der Vorlage wurde nichts übernommen. Tage, an denen schon Stunden "
+"eingetragen sind, bleiben unverändert."
 
 #: timesheets/views.py:243
 msgid "Templates saved. They apply to weeks that have not been pre-filled yet."
 msgstr ""
 "Vorlagen gespeichert. Sie gelten für Wochen, die noch nicht vorausgefüllt "
 "wurden."
+
+#~ msgid "Current contracts"
+#~ msgstr "Aktuelle Verträge"
+
+#~ msgid "until"
+#~ msgstr "bis"
 
 #~ msgid ""
 #~ "Changes apply to weeks that have not been pre-filled yet (pre-filling "

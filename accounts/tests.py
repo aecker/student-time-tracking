@@ -45,3 +45,21 @@ def test_admin_pages_render(client, admin_user, student, make_contract):
     client.force_login(admin_user)
     for url in ["/manage/", "/manage/?show=admins", f"/manage/users/{student.pk}/", "/manage/settings/", f"/manage/users/{student.pk}/week/", "/manage/exports/"]:
         assert client.get(url).status_code == 200, url
+
+
+@pytest.mark.django_db
+def test_admin_user_list_shows_current_and_past_contracts(client, admin_user, student, make_contract):
+    from datetime import date
+
+    from django.utils import timezone
+
+    today = timezone.localdate()
+    make_contract(student, today.replace(day=1), date(today.year + 1, 12, 31), description="Current job")
+    make_contract(student, date(2020, 1, 1), date(2020, 6, 30), description="Old job")
+    client.force_login(admin_user)
+    html = client.get("/manage/").content.decode()
+    assert f'href="mailto:{student.email}"' in html
+    assert f">{student.email}<" not in html  # no plain email column any more
+    assert html.index("Current job") < html.index("Old job")
+    assert 'class="contract-past"' in html
+    assert "01/01/2020 – 06/30/2020" in html
