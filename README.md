@@ -16,9 +16,35 @@ cp .env.example .env          # then set SECRET_KEY; DEBUG=True for local use
 
 Open http://localhost:8000.
 
-For demo data (an admin, two salary categories, a student with two contracts):
-`.venv/bin/python manage.py seed_demo`. The command prints the demo logins and
-refuses to run with `DEBUG=False`.
+For demo data run `.venv/bin/python manage.py seed_demo --reset`. It creates an
+admin, two salary categories and six student helpers with past working hours,
+exported weeks (one with a corrected version 2), a user who has not logged in
+yet and one who is due for automatic deletion. It prints the demo logins and
+refuses to run with `DEBUG=False`. `--reset` first deletes all `@example.org`
+users and their data.
+
+### Letting colleagues try it from your laptop
+
+```bash
+scripts/share.sh
+```
+
+This runs the app with gunicorn on port 8000 for all network interfaces, with
+debug pages off, and prints the address colleagues on the same network can use
+(`http://<your-ip>:8000`). macOS may ask whether Python may accept incoming
+connections: allow it. Stop with Ctrl+C.
+
+Colleagues outside your network can reach it through a temporary tunnel
+(in a second terminal, needs `brew install cloudflared`):
+
+```bash
+cloudflared tunnel --url http://localhost:8000
+```
+
+It prints a `https://….trycloudflare.com` address that works from anywhere
+while both commands run. Anyone with that address can open the app, and the
+demo passwords are in this repository, so only use it with demo data and change
+the admin password first.
 
 Tests: `.venv/bin/python -m pytest`
 
