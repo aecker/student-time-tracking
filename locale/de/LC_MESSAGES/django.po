@@ -1,0 +1,990 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 13:42+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: accounts/forms.py:9 templates/accounts/account.html:11
+#: templates/accounts/admin_users.html:26
+msgid "Email"
+msgstr "E-Mail"
+
+#: accounts/forms.py:20
+msgid "This matriculation number is already in use."
+msgstr "Diese Matrikelnummer wird bereits verwendet."
+
+#: accounts/forms.py:27 exports/pdf.py:61
+#: templates/accounts/admin_user_detail.html:11
+#: templates/accounts/admin_users.html:27
+msgid "Matriculation number"
+msgstr "Matrikelnummer"
+
+#: accounts/forms.py:47
+msgid "Please choose a password different from the initial one."
+msgstr "Bitte wählen Sie ein anderes Passwort als das Anfangspasswort."
+
+#: accounts/forms.py:70
+msgid "This field is required."
+msgstr "Dieses Feld ist erforderlich."
+
+#: accounts/forms.py:78
+msgid "Role"
+msgstr "Rolle"
+
+#: accounts/forms.py:79
+msgid "Student helper"
+msgstr "Hilfskraft"
+
+#: accounts/forms.py:79 templates/accounts/admin_user_detail.html:10
+msgid "Admin"
+msgstr "Admin"
+
+#: accounts/forms.py:90 accounts/forms.py:107
+msgid "A user with this email already exists."
+msgstr "Es gibt bereits einen Benutzer mit dieser E-Mail-Adresse."
+
+#: accounts/models.py:39
+msgid "email"
+msgstr "E-Mail"
+
+#: accounts/models.py:40
+msgid "first name"
+msgstr "Vorname"
+
+#: accounts/models.py:41
+msgid "last name"
+msgstr "Nachname"
+
+#: accounts/models.py:43
+msgid "matriculation number"
+msgstr "Matrikelnummer"
+
+#: accounts/models.py:45
+msgid "admin"
+msgstr "Admin"
+
+#: accounts/models.py:46 templates/includes/contract_card.html:7
+msgid "active"
+msgstr "aktiv"
+
+#: accounts/models.py:49
+msgid "language"
+msgstr "Sprache"
+
+#: accounts/models.py:61 contracts/models.py:36
+msgid "user"
+msgstr "Benutzer"
+
+#: accounts/models.py:62
+msgid "users"
+msgstr "Benutzer"
+
+#: accounts/views.py:30
+msgid "Your account is ready."
+msgstr "Ihr Konto ist eingerichtet."
+
+#: accounts/views.py:45
+msgid "Matriculation number saved."
+msgstr "Matrikelnummer gespeichert."
+
+#: accounts/views.py:52
+msgid "Password changed."
+msgstr "Passwort geändert."
+
+#: accounts/views.py:126
+msgid ""
+"User created. They can log in with their email and the initial password."
+msgstr "Benutzer angelegt. Die Anmeldung erfolgt mit der E-Mail-Adresse und dem Anfangspasswort."
+
+#: accounts/views.py:153 timesheets/views.py:100
+msgid "Saved."
+msgstr "Gespeichert."
+
+#: accounts/views.py:167
+msgid "Password reset to the initial password."
+msgstr "Passwort auf das Anfangspasswort zurückgesetzt."
+
+#: config/settings.py:115
+msgid "German"
+msgstr "Deutsch"
+
+#: config/settings.py:115
+msgid "English"
+msgstr "Englisch"
+
+#: contracts/forms.py:34
+msgid "The start date cannot be changed because hours have been entered."
+msgstr "Das Startdatum kann nicht mehr geändert werden, weil bereits Stunden eingetragen sind."
+
+#: contracts/forms.py:40 contracts/forms.py:68
+msgid "Must be greater than zero."
+msgstr "Muss größer als null sein."
+
+#: contracts/forms.py:47 contracts/models.py:61
+msgid "The end date must not be before the start date."
+msgstr "Das Enddatum darf nicht vor dem Startdatum liegen."
+
+#: contracts/forms.py:54
+#, python-format
+msgid "There are hours entered outside this period (latest: %(date)s)."
+msgstr "Es sind Stunden außerhalb dieses Zeitraums eingetragen (zuletzt: %(date)s)."
+
+#: contracts/models.py:10
+msgid "name"
+msgstr "Name"
+
+#: contracts/models.py:11
+msgid "hourly rate (€)"
+msgstr "Stundensatz (€)"
+
+#: contracts/models.py:15 contracts/models.py:45
+msgid "salary category"
+msgstr "Vergütungsgruppe"
+
+#: contracts/models.py:16
+msgid "salary categories"
+msgstr "Vergütungsgruppen"
+
+#: contracts/models.py:38
+msgid "start date"
+msgstr "Startdatum"
+
+#: contracts/models.py:39
+msgid "end date"
+msgstr "Enddatum"
+
+#: contracts/models.py:40
+msgid "hours per month"
+msgstr "Stunden pro Monat"
+
+#: contracts/models.py:41
+msgid "course / job description"
+msgstr "Lehrveranstaltung / Tätigkeit"
+
+#: contracts/models.py:42
+msgid "cost center"
+msgstr "Kostenstelle"
+
+#: contracts/models.py:43
+msgid "supervisor"
+msgstr "Betreuer/in"
+
+#: contracts/models.py:53 timesheets/models.py:34
+msgid "contract"
+msgstr "Vertrag"
+
+#: contracts/models.py:54
+msgid "contracts"
+msgstr "Verträge"
+
+#: contracts/views.py:17
+msgid "Please create a salary category first."
+msgstr "Bitte legen Sie zuerst eine Vergütungsgruppe an."
+
+#: contracts/views.py:24
+msgid "Contract created."
+msgstr "Vertrag angelegt."
+
+#: contracts/views.py:35
+msgid "Contract saved."
+msgstr "Vertrag gespeichert."
+
+#: contracts/views.py:49 contracts/views.py:60
+msgid "Salary category saved."
+msgstr "Vergütungsgruppe gespeichert."
+
+#: contracts/views.py:72
+msgid "This category is used by contracts and cannot be deleted."
+msgstr "Diese Vergütungsgruppe wird von Verträgen verwendet und kann nicht gelöscht werden."
+
+#: contracts/views.py:75
+msgid "Salary category deleted."
+msgstr "Vergütungsgruppe gelöscht."
+
+#: core/emails.py:11
+#, python-format
+msgid "Please check your timesheet for week %(week)d"
+msgstr "Bitte prüfen Sie Ihren Stundenzettel für KW %(week)d"
+
+#: core/emails.py:13
+#, python-format
+msgid ""
+"Hello %(name)s,\n"
+"\n"
+"please check and complete your working hours for calendar week %(week)d/"
+"%(year)d:\n"
+"%(url)s\n"
+"\n"
+"Your entries for next week have been pre-filled from your weekly template.\n"
+msgstr "Hallo %(name)s,\n\nbitte prüfen und vervollständigen Sie Ihre Arbeitszeiten für die Kalenderwoche %(week)d/%(year)d:\n%(url)s\n\nIhre Einträge für die nächste Woche wurden aus Ihrer Wochenvorlage vorausgefüllt.\n"
+
+#: core/emails.py:26
+msgid "Upcoming automatic deletion of user data"
+msgstr "Bevorstehende automatische Löschung von Benutzerdaten"
+
+#: core/emails.py:28
+#, python-format
+msgid ""
+"The following users and all their data will be deleted automatically:\n"
+"\n"
+"%(lines)s\n"
+"\n"
+"Automatic deletion can be turned off in the settings: %(url)s\n"
+msgstr "Die folgenden Benutzer und alle ihre Daten werden automatisch gelöscht:\n\n%(lines)s\n\nDie automatische Löschung kann in den Einstellungen abgeschaltet werden: %(url)s\n"
+
+#: core/models.py:8
+msgid "automatic deletion enabled"
+msgstr "automatische Löschung aktiv"
+
+#: core/views.py:40
+msgid "Automatic deletion is now enabled."
+msgstr "Die automatische Löschung ist jetzt eingeschaltet."
+
+#: core/views.py:42
+msgid "Automatic deletion is now disabled."
+msgstr "Die automatische Löschung ist jetzt abgeschaltet."
+
+#: exports/pdf.py:27 exports/pdf.py:54
+msgid "Timesheet"
+msgstr "Stundenzettel"
+
+#: exports/pdf.py:60 templates/accounts/account.html:10
+#: templates/accounts/admin_users.html:26 templates/core/settings.html:13
+#: templates/exports/week_list.html:32
+msgid "Name"
+msgstr "Name"
+
+#: exports/pdf.py:62 templates/exports/week_list.html:15
+msgid "Calendar week"
+msgstr "Kalenderwoche"
+
+#: exports/pdf.py:63 templates/includes/contract_card.html:36
+msgid "Month"
+msgstr "Monat"
+
+#: exports/pdf.py:64
+msgid "Year"
+msgstr "Jahr"
+
+#: exports/pdf.py:65 templates/includes/contract_card.html:12
+msgid "Period"
+msgstr "Zeitraum"
+
+#: exports/pdf.py:66
+msgid "Job description"
+msgstr "Tätigkeit"
+
+#: exports/pdf.py:67 templates/exports/week_list.html:32
+#: templates/includes/contract_card.html:16
+msgid "Cost center"
+msgstr "Kostenstelle"
+
+#: exports/pdf.py:68 templates/includes/contract_card.html:17
+msgid "Supervisor"
+msgstr "Betreuer/in"
+
+#: exports/pdf.py:70 templates/exports/week_list.html:32
+#: templates/timesheets/dashboard.html:28 templates/timesheets/week.html:53
+msgid "Contract"
+msgstr "Vertrag"
+
+#: exports/pdf.py:72
+#, python-format
+msgid "%(hours)s h/month"
+msgstr "%(hours)s Std./Monat"
+
+#: exports/pdf.py:84 templates/timesheets/dashboard.html:28
+msgid "Date"
+msgstr "Datum"
+
+#: exports/pdf.py:85 templates/timesheets/dashboard.html:28
+#: templates/timesheets/template_edit.html:23 templates/timesheets/week.html:54
+msgid "Start"
+msgstr "Beginn"
+
+#: exports/pdf.py:86 templates/timesheets/dashboard.html:28
+#: templates/timesheets/template_edit.html:24 templates/timesheets/week.html:55
+msgid "Pause"
+msgstr "Pause"
+
+#: exports/pdf.py:87
+msgid "Pause (h)"
+msgstr "Pause (Std.)"
+
+#: exports/pdf.py:88 templates/timesheets/dashboard.html:29
+#: templates/timesheets/template_edit.html:24 templates/timesheets/week.html:55
+msgid "End"
+msgstr "Ende"
+
+#: exports/pdf.py:89 templates/timesheets/dashboard.html:29
+#: templates/timesheets/template_edit.html:24 templates/timesheets/week.html:56
+msgid "Duration"
+msgstr "Dauer"
+
+#: exports/pdf.py:90 templates/timesheets/week.html:57
+msgid "Sick"
+msgstr "Krank"
+
+#: exports/pdf.py:91 templates/timesheets/dashboard.html:29
+#: templates/timesheets/week.html:56
+msgid "Comment"
+msgstr "Kommentar"
+
+#: exports/pdf.py:129
+msgid "Total hours this week"
+msgstr "Summe der Stunden in dieser Woche"
+
+#: exports/pdf.py:137
+#, python-format
+msgid "Exported on %(date)s · Version %(version)d"
+msgstr "Exportiert am %(date)s · Version %(version)d"
+
+#: exports/views.py:67
+msgid "This timesheet has already been exported."
+msgstr "Dieser Stundenzettel wurde bereits exportiert."
+
+#: exports/views.py:75
+#, python-format
+msgid ""
+"Exported %(name)s (version %(version)d). The week is now locked for the user."
+msgstr "%(name)s exportiert (Version %(version)d). Die Woche ist jetzt für die Person gesperrt."
+
+#: templates/accounts/account.html:2 templates/accounts/account.html:4
+#: templates/base.html:45
+msgid "My account"
+msgstr "Mein Konto"
+
+#: templates/accounts/account.html:8
+msgid "Personal data"
+msgstr "Persönliche Daten"
+
+#: templates/accounts/account.html:17
+#: templates/accounts/admin_user_form.html:10 templates/accounts/setup.html:11
+#: templates/contracts/category_form.html:10
+#: templates/contracts/contract_form.html:28
+#: templates/timesheets/template_edit.html:40 templates/timesheets/week.html:86
+msgid "Save"
+msgstr "Speichern"
+
+#: templates/accounts/account.html:24 templates/accounts/account.html:28
+msgid "Change password"
+msgstr "Passwort ändern"
+
+#: templates/accounts/admin_user_detail.html:5
+#: templates/accounts/admin_users.html:2 templates/accounts/admin_users.html:12
+#: templates/base.html:22 templates/contracts/contract_form.html:5
+#: templates/timesheets/week.html:6
+msgid "Users"
+msgstr "Benutzer"
+
+#: templates/accounts/admin_user_detail.html:12
+msgid "The user has not completed the first login yet."
+msgstr "Die Person hat sich noch nicht zum ersten Mal angemeldet."
+
+#: templates/accounts/admin_user_detail.html:14
+msgid "View / edit hours"
+msgstr "Stunden ansehen / bearbeiten"
+
+#: templates/accounts/admin_user_detail.html:15 templates/core/settings.html:19
+#: templates/includes/contract_card.html:8
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: templates/accounts/admin_user_detail.html:17
+msgid "Reset the password to the initial password?"
+msgstr "Passwort auf das Anfangspasswort zurücksetzen?"
+
+#: templates/accounts/admin_user_detail.html:18
+msgid "Reset password"
+msgstr "Passwort zurücksetzen"
+
+#: templates/accounts/admin_user_detail.html:25
+msgid "Contracts"
+msgstr "Verträge"
+
+#: templates/accounts/admin_user_detail.html:26
+#: templates/contracts/contract_form.html:2
+#: templates/contracts/contract_form.html:7
+#: templates/contracts/contract_form.html:10
+msgid "Add contract"
+msgstr "Vertrag hinzufügen"
+
+#: templates/accounts/admin_user_detail.html:32
+msgid "No contracts yet."
+msgstr "Noch keine Verträge."
+
+#: templates/accounts/admin_user_form.html:2
+#: templates/accounts/admin_user_form.html:5
+#: templates/accounts/admin_users.html:17
+msgid "Add user"
+msgstr "Benutzer hinzufügen"
+
+#: templates/accounts/admin_user_form.html:2
+#: templates/accounts/admin_user_form.html:5
+msgid "Edit user"
+msgstr "Benutzer bearbeiten"
+
+#: templates/accounts/admin_user_form.html:6
+msgid ""
+"The new user logs in with their email and the initial password. At first "
+"login they set their matriculation number and their own password."
+msgstr "Die neue Person meldet sich mit ihrer E-Mail-Adresse und dem Anfangspasswort an. Bei der ersten Anmeldung legt sie ihre Matrikelnummer und ein eigenes Passwort fest."
+
+#: templates/accounts/admin_user_form.html:11
+#: templates/contracts/category_form.html:11
+#: templates/contracts/contract_form.html:29
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: templates/accounts/admin_users.html:6
+msgid "Upcoming automatic deletions"
+msgstr "Bevorstehende automatische Löschungen"
+
+#: templates/accounts/admin_users.html:8 templates/base.html:24
+#: templates/core/settings.html:2 templates/core/settings.html:4
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: templates/accounts/admin_users.html:15
+msgid "Search"
+msgstr "Suchen"
+
+#: templates/accounts/admin_users.html:20 templates/base.html:7
+msgid "Student helpers"
+msgstr "Hilfskräfte"
+
+#: templates/accounts/admin_users.html:21
+msgid "Admins"
+msgstr "Admins"
+
+#: templates/accounts/admin_users.html:27
+msgid "Current contracts"
+msgstr "Aktuelle Verträge"
+
+#: templates/accounts/admin_users.html:27
+msgid "Balance"
+msgstr "Saldo"
+
+#: templates/accounts/admin_users.html:33
+msgid "not set up yet"
+msgstr "noch nicht eingerichtet"
+
+#: templates/accounts/admin_users.html:37
+msgid "until"
+msgstr "bis"
+
+#: templates/accounts/admin_users.html:42
+msgid "No users found."
+msgstr "Keine Benutzer gefunden."
+
+#: templates/accounts/setup.html:2 templates/accounts/setup.html:6
+msgid "Set up your account"
+msgstr "Konto einrichten"
+
+#: templates/accounts/setup.html:7
+msgid "Please choose a new password."
+msgstr "Bitte wählen Sie ein neues Passwort."
+
+#: templates/accounts/setup.html:7
+msgid "Please enter your matriculation number and choose a new password."
+msgstr "Bitte geben Sie Ihre Matrikelnummer ein und wählen Sie ein neues Passwort."
+
+#: templates/base.html:7 templates/base.html:14
+msgid "Time tracking"
+msgstr "Zeiterfassung"
+
+#: templates/base.html:15
+msgid "Menu"
+msgstr "Menü"
+
+#: templates/base.html:23 templates/exports/week_list.html:2
+#: templates/exports/week_list.html:50
+msgid "Export"
+msgstr "Export"
+
+#: templates/base.html:26 templates/timesheets/dashboard.html:2
+#: templates/timesheets/dashboard.html:5
+msgid "Dashboard"
+msgstr "Übersicht"
+
+#: templates/base.html:27 templates/timesheets/dashboard.html:6
+msgid "Enter hours"
+msgstr "Stunden eintragen"
+
+#: templates/base.html:28 templates/timesheets/template_edit.html:2
+#: templates/timesheets/template_edit.html:5
+#: templates/timesheets/template_edit.html:8
+#: templates/timesheets/template_list.html:2
+#: templates/timesheets/template_list.html:4
+msgid "Weekly template"
+msgstr "Wochenvorlage"
+
+#: templates/base.html:35
+msgid "Language"
+msgstr "Sprache"
+
+#: templates/base.html:48
+msgid "Log out"
+msgstr "Abmelden"
+
+#: templates/base.html:62
+msgid "Close"
+msgstr "Schließen"
+
+#: templates/contracts/category_form.html:2
+#: templates/contracts/category_form.html:5
+#: templates/includes/contract_card.html:18
+msgid "Salary category"
+msgstr "Vergütungsgruppe"
+
+#: templates/contracts/category_form.html:6
+msgid "Changing the hourly rate applies to all contracts in this category."
+msgstr "Eine Änderung des Stundensatzes gilt für alle Verträge dieser Vergütungsgruppe."
+
+#: templates/contracts/contract_form.html:2
+#: templates/contracts/contract_form.html:7
+#: templates/contracts/contract_form.html:10
+msgid "Edit contract"
+msgstr "Vertrag bearbeiten"
+
+#: templates/contracts/contract_form.html:27
+msgid ""
+"Months total and hours total are calculated automatically (partial months "
+"pro rata by calendar days)."
+msgstr "Monate und Stunden gesamt werden automatisch berechnet (angebrochene Monate anteilig nach Kalendertagen)."
+
+#: templates/core/settings.html:9
+msgid "Salary categories"
+msgstr "Vergütungsgruppen"
+
+#: templates/core/settings.html:10
+msgid "Add"
+msgstr "Hinzufügen"
+
+#: templates/core/settings.html:13
+msgid "Hourly rate"
+msgstr "Stundensatz"
+
+#: templates/core/settings.html:20
+msgid "Delete this category?"
+msgstr "Diese Vergütungsgruppe löschen?"
+
+#: templates/core/settings.html:20 templates/timesheets/_entry_row.html:18
+#: templates/timesheets/_entry_row.html:19
+#: templates/timesheets/_template_row.html:12
+msgid "Delete"
+msgstr "Löschen"
+
+#: templates/core/settings.html:23
+msgid "No salary categories yet."
+msgstr "Noch keine Vergütungsgruppen."
+
+#: templates/core/settings.html:30
+msgid "Automatic deletion"
+msgstr "Automatische Löschung"
+
+#: templates/core/settings.html:31
+msgid ""
+"Users and all their data (contracts, hours, exported PDFs) are deleted "
+"automatically 2 years after their last contract ended. Admins are informed "
+"one week in advance."
+msgstr "Benutzer und alle ihre Daten (Verträge, Stunden, exportierte PDFs) werden 2 Jahre nach dem Ende ihres letzten Vertrags automatisch gelöscht. Admins werden eine Woche vorher informiert."
+
+#: templates/core/settings.html:35
+msgid "enabled"
+msgstr "eingeschaltet"
+
+#: templates/core/settings.html:36
+msgid "Turn off"
+msgstr "Ausschalten"
+
+#: templates/core/settings.html:38
+msgid "disabled"
+msgstr "ausgeschaltet"
+
+#: templates/core/settings.html:39
+msgid "Turn on"
+msgstr "Einschalten"
+
+#: templates/core/settings.html:42
+msgid "Upcoming deletions (next 7 days)"
+msgstr "Bevorstehende Löschungen (nächste 7 Tage)"
+
+#: templates/core/settings.html:46
+msgid "None"
+msgstr "Keine"
+
+#: templates/exports/week_list.html:6
+msgid "Export timesheets"
+msgstr "Stundenzettel exportieren"
+
+#: templates/exports/week_list.html:6 templates/timesheets/week.html:13
+#, python-format
+msgid "Calendar week %(week)s/%(year)s"
+msgstr "Kalenderwoche %(week)s/%(year)s"
+
+#: templates/exports/week_list.html:10 templates/timesheets/week.html:17
+msgid "Previous"
+msgstr "Zurück"
+
+#: templates/exports/week_list.html:11
+msgid "This week"
+msgstr "Diese Woche"
+
+#: templates/exports/week_list.html:12 templates/timesheets/week.html:19
+msgid "Next"
+msgstr "Weiter"
+
+#: templates/exports/week_list.html:16
+msgid "Go"
+msgstr "Los"
+
+#: templates/exports/week_list.html:23
+msgid "Export all (one PDF)"
+msgstr "Alle exportieren (ein PDF)"
+
+#: templates/exports/week_list.html:25
+#, python-format
+msgid "%(counter)s timesheet will be exported and locked."
+msgid_plural "%(counter)s timesheets will be exported and locked."
+msgstr[0] "%(counter)s Stundenzettel wird exportiert und gesperrt."
+msgstr[1] "%(counter)s Stundenzettel werden exportiert und gesperrt."
+
+#: templates/exports/week_list.html:26
+msgid "All timesheets of this week have been exported."
+msgstr "Alle Stundenzettel dieser Woche wurden exportiert."
+
+#: templates/exports/week_list.html:33 templates/timesheets/week.html:8
+msgid "Hours"
+msgstr "Stunden"
+
+#: templates/exports/week_list.html:33
+msgid "Status"
+msgstr "Status"
+
+#: templates/exports/week_list.html:45
+msgid "not exported"
+msgstr "nicht exportiert"
+
+#: templates/exports/week_list.html:59
+msgid ""
+"Exporting locks the week for the student. Later corrections by an admin "
+"create a new version automatically."
+msgstr "Der Export sperrt die Woche für die Hilfskraft. Spätere Korrekturen durch Admins erzeugen automatisch eine neue Version."
+
+#: templates/exports/week_list.html:61
+msgid "No active contracts in this week."
+msgstr "Keine aktiven Verträge in dieser Woche."
+
+#: templates/includes/contract_card.html:5
+msgid "ended"
+msgstr "beendet"
+
+#: templates/includes/contract_card.html:6
+msgid "upcoming"
+msgstr "zukünftig"
+
+#: templates/includes/contract_card.html:13
+msgid "Hours per month"
+msgstr "Stunden pro Monat"
+
+#: templates/includes/contract_card.html:14
+msgid "Months total"
+msgstr "Monate gesamt"
+
+#: templates/includes/contract_card.html:15
+msgid "Hours total"
+msgstr "Stunden gesamt"
+
+#: templates/includes/contract_card.html:22
+msgid "Balance (completed months)"
+msgstr "Saldo (abgeschlossene Monate)"
+
+#: templates/includes/contract_card.html:27
+msgid "This month"
+msgstr "Dieser Monat"
+
+#: templates/includes/contract_card.html:34
+msgid "Monthly overview"
+msgstr "Monatsübersicht"
+
+#: templates/includes/contract_card.html:36
+msgid "Target"
+msgstr "Soll"
+
+#: templates/includes/contract_card.html:36
+msgid "Worked"
+msgstr "Ist"
+
+#: templates/includes/contract_card.html:40
+msgid "running"
+msgstr "laufend"
+
+#: templates/registration/login.html:2 templates/registration/login.html:6
+#: templates/registration/login.html:13
+msgid "Log in"
+msgstr "Anmelden"
+
+#: templates/registration/login.html:9
+msgid "Please enter a correct email and password."
+msgstr "Bitte geben Sie eine korrekte E-Mail-Adresse und ein korrektes Passwort ein."
+
+#: templates/registration/login.html:15
+msgid "Forgot your password? Please contact an administrator."
+msgstr "Passwort vergessen? Bitte wenden Sie sich an einen Admin."
+
+#: templates/timesheets/_entry_row.html:22
+#: templates/timesheets/_template_row.html:15
+msgid "Remove"
+msgstr "Entfernen"
+
+#: templates/timesheets/dashboard.html:12
+msgid "You have no contracts yet."
+msgstr "Sie haben noch keine Verträge."
+
+#: templates/timesheets/dashboard.html:16
+msgid "Working hours"
+msgstr "Arbeitszeiten"
+
+#: templates/timesheets/dashboard.html:20
+#, python-format
+msgid "Week %(week)s/%(year)s"
+msgstr "KW %(week)s/%(year)s"
+
+#: templates/timesheets/dashboard.html:21
+msgid "from"
+msgstr "ab"
+
+#: templates/timesheets/dashboard.html:22
+msgid "Exported and locked"
+msgstr "Exportiert und gesperrt"
+
+#: templates/timesheets/dashboard.html:40 timesheets/models.py:38
+msgid "sick"
+msgstr "krank"
+
+#: templates/timesheets/dashboard.html:49
+msgid "No hours entered yet."
+msgstr "Noch keine Stunden eingetragen."
+
+#: templates/timesheets/template_edit.html:9
+msgid ""
+"Changes apply to weeks that have not been pre-filled yet (pre-filling "
+"happens on Fridays at 16:00 for the following week)."
+msgstr "Änderungen gelten für Wochen, die noch nicht vorausgefüllt wurden (das Vorausfüllen passiert freitags um 16:00 Uhr für die folgende Woche)."
+
+#: templates/timesheets/template_edit.html:18 templates/timesheets/week.html:45
+msgid "Total"
+msgstr "Summe"
+
+#: templates/timesheets/template_edit.html:23 templates/timesheets/week.html:54
+msgid "Pause start"
+msgstr "Pause von"
+
+#: templates/timesheets/template_edit.html:23 templates/timesheets/week.html:54
+msgid "Pause end"
+msgstr "Pause bis"
+
+#: templates/timesheets/template_edit.html:33 templates/timesheets/week.html:76
+msgid "Add block"
+msgstr "Zeitblock hinzufügen"
+
+#: templates/timesheets/template_edit.html:39 templates/timesheets/week.html:85
+msgid "Week total"
+msgstr "Summe der Woche"
+
+#: templates/timesheets/template_list.html:5
+msgid ""
+"Each contract has its own weekly template. Every Friday afternoon, next "
+"week's hours are pre-filled from it. You can change the pre-filled hours "
+"afterwards."
+msgstr "Jeder Vertrag hat eine eigene Wochenvorlage. Jeden Freitagnachmittag werden daraus die Stunden der nächsten Woche vorausgefüllt. Die vorausgefüllten Stunden können Sie danach ändern."
+
+#: templates/timesheets/template_list.html:13
+msgid "You have no current contracts."
+msgstr "Sie haben keine aktuellen Verträge."
+
+#: templates/timesheets/week.html:2
+msgid "Week"
+msgstr "Woche"
+
+#: templates/timesheets/week.html:18
+msgid "Today"
+msgstr "Heute"
+
+#: templates/timesheets/week.html:24
+#, python-format
+msgid ""
+"You are editing the hours of %(name)s. Changes to exported weeks create a "
+"new PDF version automatically."
+msgstr "Sie bearbeiten die Stunden von %(name)s. Änderungen an exportierten Wochen erzeugen automatisch eine neue PDF-Version."
+
+#: templates/timesheets/week.html:28
+msgid "Exported and locked:"
+msgstr "Exportiert und gesperrt:"
+
+#: templates/timesheets/week.html:29
+msgid "Please contact an administrator for corrections."
+msgstr "Für Korrekturen wenden Sie sich bitte an einen Admin."
+
+#: templates/timesheets/week.html:34
+msgid "No contract in this week."
+msgstr "Kein Vertrag in dieser Woche."
+
+#: templates/timesheets/week.html:48
+msgid "No contract on this day."
+msgstr "Kein Vertrag an diesem Tag."
+
+#: templates/timesheets/week.html:89
+msgid ""
+"Rules: Monday to Friday, between 08:00 and 20:00, at most 10 hours per day. "
+"More than 6 hours require 30 minutes of break, more than 9 hours 45 minutes "
+"(breaks of at least 15 minutes count, including gaps between blocks)."
+msgstr "Regeln: Montag bis Freitag, zwischen 08:00 und 20:00 Uhr, höchstens 10 Stunden pro Tag. Mehr als 6 Stunden erfordern 30 Minuten Pause, mehr als 9 Stunden 45 Minuten (es zählen Pausen ab 15 Minuten, auch Lücken zwischen Zeitblöcken)."
+
+#: timesheets/forms.py:95
+msgid "The contract is not active on this day."
+msgstr "Der Vertrag ist an diesem Tag nicht aktiv."
+
+#: timesheets/forms.py:97
+msgid "This week has been exported and can no longer be changed."
+msgstr "Diese Woche wurde exportiert und kann nicht mehr geändert werden."
+
+#: timesheets/forms.py:122
+msgid "Invalid date."
+msgstr "Ungültiges Datum."
+
+#: timesheets/forms.py:148 timesheets/forms.py:219
+msgid "Please correct the errors below."
+msgstr "Bitte korrigieren Sie die Fehler unten."
+
+#: timesheets/forms.py:190
+msgid "Invalid weekday."
+msgstr "Ungültiger Wochentag."
+
+#: timesheets/forms.py:209
+#, python-format
+msgid "Conflict with the template of another contract: %(msg)s"
+msgstr "Konflikt mit der Vorlage eines anderen Vertrags: %(msg)s"
+
+#: timesheets/models.py:13
+msgid "start"
+msgstr "Beginn"
+
+#: timesheets/models.py:14
+msgid "pause start"
+msgstr "Pause von"
+
+#: timesheets/models.py:15
+msgid "pause end"
+msgstr "Pause bis"
+
+#: timesheets/models.py:16
+msgid "end"
+msgstr "Ende"
+
+#: timesheets/models.py:36
+msgid "date"
+msgstr "Datum"
+
+#: timesheets/models.py:37
+msgid "comment"
+msgstr "Kommentar"
+
+#: timesheets/models.py:49
+msgid "time entry"
+msgstr "Zeiteintrag"
+
+#: timesheets/models.py:50
+msgid "time entries"
+msgstr "Zeiteinträge"
+
+#: timesheets/models.py:63
+msgid "Monday"
+msgstr "Montag"
+
+#: timesheets/models.py:64
+msgid "Tuesday"
+msgstr "Dienstag"
+
+#: timesheets/models.py:65
+msgid "Wednesday"
+msgstr "Mittwoch"
+
+#: timesheets/models.py:66
+msgid "Thursday"
+msgstr "Donnerstag"
+
+#: timesheets/models.py:67
+msgid "Friday"
+msgstr "Freitag"
+
+#: timesheets/models.py:70
+msgid "weekday"
+msgstr "Wochentag"
+
+#: timesheets/rules.py:82
+msgid "Please enter both pause start and pause end, or neither."
+msgstr "Bitte geben Sie Beginn und Ende der Pause an – oder keines von beiden."
+
+#: timesheets/rules.py:84
+msgid "Working hours must be between 08:00 and 20:00."
+msgstr "Die Arbeitszeit muss zwischen 08:00 und 20:00 Uhr liegen."
+
+#: timesheets/rules.py:86
+msgid "The end must be after the start."
+msgstr "Das Ende muss nach dem Beginn liegen."
+
+#: timesheets/rules.py:88
+msgid "The pause must lie between start and end, and end after it starts."
+msgstr "Die Pause muss zwischen Beginn und Ende liegen und nach ihrem Beginn enden."
+
+#: timesheets/rules.py:104
+msgid "This block overlaps with another block on the same day."
+msgstr "Dieser Zeitblock überschneidet sich mit einem anderen am selben Tag."
+
+#: timesheets/rules.py:112
+#, python-format
+msgid "At most 10 hours of work per day are allowed (entered: %(total)s)."
+msgstr "Erlaubt sind höchstens 10 Stunden Arbeit pro Tag (eingetragen: %(total)s)."
+
+#: timesheets/rules.py:133
+#, python-format
+msgid ""
+"With more than %(hours)d hours of work, at least %(required)d minutes of "
+"break are required (breaks of at least 15 minutes count; entered: "
+"%(entered)d minutes)."
+msgstr "Bei mehr als %(hours)d Stunden Arbeit sind mindestens %(required)d Minuten Pause nötig (es zählen Pausen ab 15 Minuten; eingetragen: %(entered)d Minuten)."
+
+#: timesheets/rules.py:142
+msgid ""
+"You may not work more than 6 hours in a row without a break of at least 15 "
+"minutes."
+msgstr "Sie dürfen nicht länger als 6 Stunden am Stück ohne eine Pause von mindestens 15 Minuten arbeiten."
+
+#: timesheets/rules.py:150
+msgid "No work is allowed on weekends."
+msgstr "Am Wochenende darf nicht gearbeitet werden."
+
+#: timesheets/views.py:104
+#, python-format
+msgid ""
+"The timesheet for “%(contract)s” was exported again as version %(version)d."
+msgstr "Der Stundenzettel für „%(contract)s“ wurde erneut als Version %(version)d exportiert."
+
+#: timesheets/views.py:203
+msgid "Template saved. It applies to weeks that have not been pre-filled yet."
+msgstr "Vorlage gespeichert. Sie gilt für Wochen, die noch nicht vorausgefüllt wurden."

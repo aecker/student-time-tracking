@@ -1,0 +1,7 @@
+# Times are Europe/Berlin (TZ is set in the image).
+# Friday 16:00: reminders for this week and pre-filling of next week.
+0 16 * * 5 cd /app && python manage.py weekly_friday
+# Daily 02:00: automatic deletion 2 years after the last contract.
+0 2 * * * cd /app && python manage.py purge_expired
+# Daily 03:00: backup of database and PDFs (keeps 30 days).
+0 3 * * * /app/deploy/backup.sh

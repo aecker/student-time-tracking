@@ -15,7 +15,7 @@
   <td class="text-center">{{ form.is_sick }}</td>
   <td class="text-end">
     {% if form.instance.pk %}
-      <label class="btn btn-sm btn-outline-danger mb-0" title="{% translate 'Delete' %}">
+      <label class="btn btn-sm btn-outline-danger mb-0 text-nowrap" title="{% translate 'Delete' %}">
         <input type="checkbox" name="{{ form.DELETE.html_name }}" class="form-check-input me-1" {% if form.DELETE.value %}checked{% endif %}>{% translate "Delete" %}
       </label>
     {% else %}

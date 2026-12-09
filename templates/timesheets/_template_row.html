@@ -8,7 +8,7 @@
   <td class="js-duration text-center fw-semibold"></td>
   <td class="text-end">
     {% if form.instance.pk %}
-      <label class="btn btn-sm btn-outline-danger mb-0">
+      <label class="btn btn-sm btn-outline-danger mb-0 text-nowrap">
         <input type="checkbox" name="{{ form.DELETE.html_name }}" class="form-check-input me-1" {% if form.DELETE.value %}checked{% endif %}>{% translate "Delete" %}
       </label>
     {% else %}

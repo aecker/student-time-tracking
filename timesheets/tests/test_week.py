@@ -144,9 +144,12 @@ def test_template_conflicts_with_other_contract(client, student, make_contract):
 
 @pytest.mark.django_db
 def test_week_page_renders(client, student, make_contract):
-    make_contract(student)
+    c = make_contract(student, end=date(2099, 12, 31))
     make_contract(student, description="Second")
+    TemplateBlock.objects.create(contract=c, weekday=0, start=time(9), end=time(12))
     client.force_login(student)
+    for url in ["/templates/", f"/templates/{c.pk}/", "/account/"]:
+        assert client.get(url).status_code == 200, url
     assert client.get(f"/week/{YEAR}/{WEEK}/").status_code == 200
     assert client.get("/dashboard/").status_code == 200
     assert client.get("/week/2026/60/").status_code == 404

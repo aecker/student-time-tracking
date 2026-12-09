@@ -92,7 +92,7 @@ def _render_page(pdf: FPDF, export):
     ]
     week_total = 0
     with pdf.table(
-        col_widths=(30, 15, 25, 16, 15, 18, 12, 49),
+        col_widths=(30, 16, 25, 16, 15, 16, 15, 47),
         text_align=("LEFT", "CENTER", "CENTER", "CENTER", "CENTER", "CENTER", "CENTER", "LEFT"),
         headings_style=FontFace(emphasis="BOLD", fill_color=(230, 230, 230)),
         line_height=5.5,
