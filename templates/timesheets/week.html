@@ -1,0 +1,91 @@
+{% extends "base.html" %}{% load i18n timefmt %}
+{% block title %}{% translate "Week" %} {{ week }}/{{ year }}{% endblock %}
+{% block content %}
+{% if admin_mode %}
+<nav aria-label="breadcrumb"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'admin_users' %}">{% translate "Users" %}</a></li>
+  <li class="breadcrumb-item"><a href="{% url 'admin_user_detail' person.pk %}">{{ person.full_name }}</a></li>
+  <li class="breadcrumb-item active" aria-current="page">{% translate "Hours" %}</li>
+</ol></nav>
+{% endif %}
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0 me-auto">
+    {% blocktranslate %}Calendar week {{ week }}/{{ year }}{% endblocktranslate %}
+    <small class="text-body-secondary fs-6">{{ days.0|date:"SHORT_DATE_FORMAT" }} – {{ days.4|date:"SHORT_DATE_FORMAT" }}</small>
+  </h1>
+  <div class="btn-group">
+    <a class="btn btn-outline-secondary" href="{{ prev_url }}">‹ {% translate "Previous" %}</a>
+    <a class="btn btn-outline-secondary" href="{{ today_url }}">{% translate "Today" %}</a>
+    <a class="btn btn-outline-secondary" href="{{ next_url }}">{% translate "Next" %} ›</a>
+  </div>
+</div>
+
+{% if admin_mode %}
+<div class="alert alert-info small">{% blocktranslate with name=person.full_name %}You are editing the hours of {{ name }}. Changes to exported weeks create a new PDF version automatically.{% endblocktranslate %}</div>
+{% endif %}
+{% if locked_contracts %}
+<div class="alert alert-secondary small">
+  🔒 {% translate "Exported and locked:" %} {% for c in locked_contracts %}{{ c.description }}{% if not forloop.last %}, {% endif %}{% endfor %}.
+  {% if not admin_mode %}{% translate "Please contact an administrator for corrections." %}{% endif %}
+</div>
+{% endif %}
+
+{% if not week_contracts %}
+  <p class="text-body-secondary">{% translate "No contract in this week." %}</p>
+{% else %}
+<form method="post" class="js-track" data-prefix="{{ formset.prefix }}" novalidate>
+  {% csrf_token %}
+  {{ formset.management_form }}
+  {% if formset.non_form_errors %}<div class="alert alert-danger">{% for e in formset.non_form_errors %}{{ e }} {% endfor %}</div>{% endif %}
+
+  {% for day in day_rows %}
+  <div class="card mb-3" data-day="{{ day.date|date:'Y-m-d' }}">
+    <div class="card-header d-flex align-items-center">
+      <strong>{{ day.date|date:"l" }}, {{ day.date|date:"SHORT_DATE_FORMAT" }}</strong>
+      <span class="ms-auto small">{% translate "Total" %}: <span class="js-day-total fw-semibold">0:00</span> h</span>
+    </div>
+    {% if not day.has_contract %}
+      <div class="card-body py-2 small text-body-secondary">{% translate "No contract on this day." %}</div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-sm mb-0 entries">
+          <thead class="small"><tr>
+            {% if multi_contract %}<th>{% translate "Contract" %}</th>{% endif %}
+            <th>{% translate "Start" %}</th><th>{% translate "Pause start" %}</th><th>{% translate "Pause end" %}</th>
+            <th class="text-center">{% translate "Pause" %}</th><th>{% translate "End" %}</th>
+            <th class="text-center">{% translate "Duration" %}</th><th>{% translate "Comment" %}</th>
+            <th class="text-center">{% translate "Sick" %}</th><th></th>
+          </tr></thead>
+          <tbody id="rows-{{ day.date|date:'Y-m-d' }}">
+            {% for entry in day.fixed %}
+            <tr class="row-locked" data-fixed-minutes="{{ entry.duration_minutes }}">
+              {% if multi_contract %}<td class="small">{{ entry.contract.description }}</td>{% endif %}
+              <td>{{ entry.start|time:"H:i" }}</td><td>{{ entry.pause_start|time:"H:i" }}</td><td>{{ entry.pause_end|time:"H:i" }}</td>
+              <td class="text-center small">{% if entry.pause_start %}{{ entry.pause_minutes|hm }}{% endif %}</td>
+              <td>{{ entry.end|time:"H:i" }}</td><td class="text-center fw-semibold">{{ entry.duration_minutes|hm }}</td>
+              <td>{{ entry.comment }}</td><td class="text-center">{% if entry.is_sick %}✓{% endif %}</td><td class="text-end">🔒</td>
+            </tr>
+            {% endfor %}
+            {% for form in day.forms %}{% include "timesheets/_entry_row.html" %}{% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if day.errors %}<div class="alert alert-danger rounded-0 mb-0 small">{% for e in day.errors %}<div>{{ e }}</div>{% endfor %}</div>{% endif %}
+      {% if day.can_add %}
+      <div class="card-footer py-1">
+        <button type="button" class="btn btn-sm btn-link js-add-row" data-template="tpl-{{ day.date|date:'Y-m-d' }}" data-target="rows-{{ day.date|date:'Y-m-d' }}">+ {% translate "Add block" %}</button>
+      </div>
+      <template id="tpl-{{ day.date|date:'Y-m-d' }}">{% include "timesheets/_entry_row.html" with form=day.new_form %}</template>
+      {% endif %}
+    {% endif %}
+  </div>
+  {% endfor %}
+
+  <div class="d-flex align-items-center sticky-bottom bg-body py-2 border-top">
+    <div class="me-auto">{% translate "Week total" %}: <strong class="js-week-total">0:00</strong> h</div>
+    <button class="btn btn-primary">{% translate "Save" %}</button>
+  </div>
+</form>
+<p class="form-text mt-3">{% translate "Rules: Monday to Friday, between 08:00 and 20:00, at most 10 hours per day. More than 6 hours require 30 minutes of break, more than 9 hours 45 minutes (breaks of at least 15 minutes count, including gaps between blocks)." %}</p>
+{% endif %}
+{% endblock %}

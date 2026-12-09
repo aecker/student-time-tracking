@@ -1,0 +1,63 @@
+{% extends "base.html" %}{% load i18n timefmt %}
+{% block title %}{% translate "Export" %}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0 me-auto">
+    {% translate "Export timesheets" %} – {% blocktranslate %}Calendar week {{ week }}/{{ year }}{% endblocktranslate %}
+    <small class="text-body-secondary fs-6">{{ days.0|date:"SHORT_DATE_FORMAT" }} – {{ days.4|date:"SHORT_DATE_FORMAT" }}</small>
+  </h1>
+  <div class="btn-group">
+    <a class="btn btn-outline-secondary" href="{% url 'export_week_list' prev_week.0 prev_week.1 %}">‹ {% translate "Previous" %}</a>
+    <a class="btn btn-outline-secondary" href="{% url 'export_week_list_current' %}">{% translate "This week" %}</a>
+    <a class="btn btn-outline-secondary" href="{% url 'export_week_list' next_week.0 next_week.1 %}">{% translate "Next" %} ›</a>
+  </div>
+  <form method="get" action="{% url 'export_week_list_current' %}" class="d-flex">
+    <input type="week" name="week" class="form-control" aria-label="{% translate 'Calendar week' %}">
+    <button class="btn btn-outline-secondary ms-1">{% translate "Go" %}</button>
+  </form>
+</div>
+
+{% if rows %}
+<form method="post" action="{% url 'export_all' year week %}" class="mb-3">
+  {% csrf_token %}
+  <button class="btn btn-primary">{% translate "Export all (one PDF)" %}</button>
+  <span class="small text-body-secondary ms-2">
+    {% if missing %}{% blocktranslate count counter=missing %}{{ counter }} timesheet will be exported and locked.{% plural %}{{ counter }} timesheets will be exported and locked.{% endblocktranslate %}
+    {% else %}{% translate "All timesheets of this week have been exported." %}{% endif %}
+  </span>
+</form>
+<div class="table-responsive">
+<table class="table align-middle">
+  <thead><tr>
+    <th>{% translate "Name" %}</th><th>{% translate "Contract" %}</th><th>{% translate "Cost center" %}</th>
+    <th class="text-end">{% translate "Hours" %}</th><th>{% translate "Status" %}</th><th></th>
+  </tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td><a href="{% url 'admin_week' row.contract.user.pk year week %}">{{ row.contract.user.full_name }}</a></td>
+      <td>{{ row.contract.description }}</td>
+      <td>{{ row.contract.cost_center }}</td>
+      <td class="text-end">{{ row.minutes|hm }}</td>
+      <td>
+        {% if row.versions %}
+          🔒 {% for v in row.versions %}<a href="{% url 'export_download' v.pk %}" title="{{ v.created_at|date:'SHORT_DATETIME_FORMAT' }}">v{{ v.version }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+        {% else %}<span class="text-body-secondary">{% translate "not exported" %}</span>{% endif %}
+      </td>
+      <td class="text-end">
+        {% if not row.versions %}
+        <form method="post" action="{% url 'export_single' year week row.contract.pk %}">{% csrf_token %}
+          <button class="btn btn-sm btn-outline-primary">{% translate "Export" %}</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="form-text">{% translate "Exporting locks the week for the student. Later corrections by an admin create a new version automatically." %}</p>
+{% else %}
+  <p class="text-body-secondary">{% translate "No active contracts in this week." %}</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% if contract %}{% translate "Edit contract" %}{% else %}{% translate "Add contract" %}{% endif %}{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'admin_users' %}">{% translate "Users" %}</a></li>
+  <li class="breadcrumb-item"><a href="{% url 'admin_user_detail' person.pk %}">{{ person.full_name }}</a></li>
+  <li class="breadcrumb-item active" aria-current="page">{% if contract %}{% translate "Edit contract" %}{% else %}{% translate "Add contract" %}{% endif %}</li>
+</ol></nav>
+<div class="row"><div class="col-lg-7">
+  <h1 class="h3 mb-4">{% if contract %}{% translate "Edit contract" %}{% else %}{% translate "Add contract" %}{% endif %}</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for error in form.non_field_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+    <div class="row">
+      <div class="col-sm-6">{% include "includes/field.html" with field=form.start_date %}</div>
+      <div class="col-sm-6">{% include "includes/field.html" with field=form.end_date %}</div>
+    </div>
+    <div class="row">
+      <div class="col-sm-6">{% include "includes/field.html" with field=form.hours_per_month %}</div>
+      <div class="col-sm-6">{% include "includes/field.html" with field=form.salary_category %}</div>
+    </div>
+    {% include "includes/field.html" with field=form.description %}
+    <div class="row">
+      <div class="col-sm-6">{% include "includes/field.html" with field=form.cost_center %}</div>
+      <div class="col-sm-6">{% include "includes/field.html" with field=form.supervisor %}</div>
+    </div>
+    <p class="form-text">{% translate "Months total and hours total are calculated automatically (partial months pro rata by calendar days)." %}</p>
+    <button class="btn btn-primary">{% translate "Save" %}</button>
+    <a class="btn btn-link" href="{% url 'admin_user_detail' person.pk %}">{% translate "Cancel" %}</a>
+  </form>
+</div></div>
+{% endblock %}

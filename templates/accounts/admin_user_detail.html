@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ person.full_name }}{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'admin_users' %}">{% translate "Users" %}</a></li>
+  <li class="breadcrumb-item active" aria-current="page">{{ person.full_name }}</li>
+</ol></nav>
+<div class="d-flex flex-wrap align-items-start gap-2 mb-4">
+  <div class="me-auto">
+    <h1 class="h3 mb-1">{{ person.first_name }} {{ person.last_name }} {% if person.is_admin %}<span class="badge text-bg-dark">{% translate "Admin" %}</span>{% endif %}</h1>
+    <div class="text-body-secondary">{{ person.email }}{% if not person.is_admin %} · {% translate "Matriculation number" %}: {{ person.matriculation_number|default:"–" }}{% endif %}</div>
+    {% if person.must_complete_setup %}<div class="small text-warning-emphasis">{% translate "The user has not completed the first login yet." %}</div>{% endif %}
+  </div>
+  {% if not person.is_admin %}<a class="btn btn-primary" href="{% url 'admin_week_current' person.pk %}">{% translate "View / edit hours" %}</a>{% endif %}
+  <a class="btn btn-outline-secondary" href="{% url 'admin_user_edit' person.pk %}">{% translate "Edit" %}</a>
+  {% if person != user %}
+  <form method="post" action="{% url 'admin_user_reset_password' person.pk %}" onsubmit="return confirm('{% translate "Reset the password to the initial password?" %}')">
+    {% csrf_token %}<button class="btn btn-outline-danger">{% translate "Reset password" %}</button>
+  </form>
+  {% endif %}
+</div>
+
+{% if not person.is_admin %}
+<div class="d-flex align-items-center mb-3">
+  <h2 class="h4 mb-0 me-auto">{% translate "Contracts" %}</h2>
+  <a class="btn btn-sm btn-primary" href="{% url 'contract_create' person.pk %}">+ {% translate "Add contract" %}</a>
+</div>
+<div class="row g-3">
+  {% for contract, balance in contracts %}
+    <div class="col-lg-6">{% include "includes/contract_card.html" with admin=True %}</div>
+  {% empty %}
+    <p class="text-body-secondary">{% translate "No contracts yet." %}</p>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

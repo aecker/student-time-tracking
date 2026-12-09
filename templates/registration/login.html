@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Log in" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5 col-lg-4">
+    <h1 class="h3 mb-4">{% translate "Log in" %}</h1>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-danger">{% translate "Please enter a correct email and password." %}</div>{% endif %}
+      {% include "includes/field.html" with field=form.username %}
+      {% include "includes/field.html" with field=form.password %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn btn-primary w-100">{% translate "Log in" %}</button>
+    </form>
+    <p class="form-text mt-3">{% translate "Forgot your password? Please contact an administrator." %}</p>
+  </div>
+</div>
+{% endblock %}

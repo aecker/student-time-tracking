@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% if creating %}{% translate "Add user" %}{% else %}{% translate "Edit user" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="row"><div class="col-lg-6">
+  <h1 class="h3 mb-4">{% if creating %}{% translate "Add user" %}{% else %}{% translate "Edit user" %}{% endif %}</h1>
+  {% if creating %}<p class="text-body-secondary">{% translate "The new user logs in with their email and the initial password. At first login they set their matriculation number and their own password." %}</p>{% endif %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/form.html" %}
+    <button class="btn btn-primary">{% translate "Save" %}</button>
+    <a class="btn btn-link" href="{% if person %}{% url 'admin_user_detail' person.pk %}{% else %}{% url 'admin_users' %}{% endif %}">{% translate "Cancel" %}</a>
+  </form>
+</div></div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% load i18n timefmt %}
+<div class="card h-100 {% if contract.end_date < today %}border-secondary-subtle{% endif %}">
+  <div class="card-header d-flex align-items-center">
+    <strong class="me-auto">{{ contract.description }}</strong>
+    {% if contract.end_date < today %}<span class="badge text-bg-secondary">{% translate "ended" %}</span>
+    {% elif contract.start_date > today %}<span class="badge text-bg-info">{% translate "upcoming" %}</span>
+    {% else %}<span class="badge text-bg-success">{% translate "active" %}</span>{% endif %}
+    {% if admin %}<a class="btn btn-sm btn-outline-secondary ms-2" href="{% url 'contract_edit' contract.pk %}">{% translate "Edit" %}</a>{% endif %}
+  </div>
+  <div class="card-body">
+    <dl class="row small mb-2">
+      <dt class="col-6">{% translate "Period" %}</dt><dd class="col-6">{{ contract.start_date|date:"SHORT_DATE_FORMAT" }} – {{ contract.end_date|date:"SHORT_DATE_FORMAT" }}</dd>
+      <dt class="col-6">{% translate "Hours per month" %}</dt><dd class="col-6">{{ contract.hours_per_month|hours }} h</dd>
+      <dt class="col-6">{% translate "Months total" %}</dt><dd class="col-6">{{ contract.months_total|floatformat:2 }}</dd>
+      <dt class="col-6">{% translate "Hours total" %}</dt><dd class="col-6">{{ contract.hours_total|hours }} h</dd>
+      <dt class="col-6">{% translate "Cost center" %}</dt><dd class="col-6">{{ contract.cost_center }}</dd>
+      <dt class="col-6">{% translate "Supervisor" %}</dt><dd class="col-6">{{ contract.supervisor }}</dd>
+      <dt class="col-6">{% translate "Salary category" %}</dt><dd class="col-6">{{ contract.salary_category.name }} ({{ contract.salary_category.hourly_rate }} €/h)</dd>
+    </dl>
+    <div class="d-flex gap-4 border-top pt-2">
+      <div>
+        <div class="small text-body-secondary">{% translate "Balance (completed months)" %}</div>
+        <div class="fs-5 {{ balance.balance_minutes|sign_class }}">{{ balance.balance_minutes|signed_hm }} h</div>
+      </div>
+      {% if balance.current %}
+      <div>
+        <div class="small text-body-secondary">{% translate "This month" %}</div>
+        <div class="fs-5">{{ balance.current.worked_minutes|hm }} / {{ balance.current.target_minutes|hm }} h</div>
+      </div>
+      {% endif %}
+    </div>
+    {% if balance.months %}
+    <details class="mt-2 small">
+      <summary>{% translate "Monthly overview" %}</summary>
+      <table class="table table-sm mt-2 mb-0">
+        <thead><tr><th>{% translate "Month" %}</th><th class="text-end">{% translate "Target" %}</th><th class="text-end">{% translate "Worked" %}</th><th class="text-end">+/−</th></tr></thead>
+        <tbody>
+        {% for m in balance.months %}
+          <tr>
+            <td>{{ m.first_day|date:"F Y" }}{% if not m.completed %} <span class="text-body-secondary">({% translate "running" %})</span>{% endif %}</td>
+            <td class="text-end">{{ m.target_minutes|hm }}</td>
+            <td class="text-end">{{ m.worked_minutes|hm }}</td>
+            <td class="text-end {% if m.completed %}{{ m.diff_minutes|sign_class }}{% else %}text-body-secondary{% endif %}">{{ m.diff_minutes|signed_hm }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </details>
+    {% endif %}
+  </div>
+</div>

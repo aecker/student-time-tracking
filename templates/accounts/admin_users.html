@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% load i18n timefmt %}
+{% block title %}{% translate "Users" %}{% endblock %}
+{% block content %}
+{% if upcoming_deletions %}
+<div class="alert alert-warning">
+  <strong>{% translate "Upcoming automatic deletions" %}:</strong>
+  {% for person, date in upcoming_deletions %}<a href="{% url 'admin_user_detail' person.pk %}">{{ person.full_name }}</a> ({{ date|date:"SHORT_DATE_FORMAT" }}){% if not forloop.last %}, {% endif %}{% endfor %}
+  · <a href="{% url 'admin_settings' %}">{% translate "Settings" %}</a>
+</div>
+{% endif %}
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0 me-auto">{% translate "Users" %}</h1>
+  <form class="d-flex" method="get">
+    {% if show_admins %}<input type="hidden" name="show" value="admins">{% endif %}
+    <input class="form-control me-2" type="search" name="q" value="{{ query }}" placeholder="{% translate 'Search' %}" aria-label="{% translate 'Search' %}">
+  </form>
+  <a class="btn btn-primary" href="{% url 'admin_user_create' %}">+ {% translate "Add user" %}</a>
+</div>
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item"><a class="nav-link {% if not show_admins %}active{% endif %}" href="{% url 'admin_users' %}">{% translate "Student helpers" %}</a></li>
+  <li class="nav-item"><a class="nav-link {% if show_admins %}active{% endif %}" href="?show=admins">{% translate "Admins" %}</a></li>
+</ul>
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+  <thead><tr>
+    <th>{% translate "Name" %}</th><th>{% translate "Email" %}</th>
+    {% if not show_admins %}<th>{% translate "Matriculation number" %}</th><th>{% translate "Current contracts" %}</th><th class="text-end">{% translate "Balance" %}</th>{% endif %}
+  </tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td><a href="{% url 'admin_user_detail' row.user.pk %}">{{ row.user.full_name }}</a>
+        {% if row.user.must_complete_setup %}<span class="badge text-bg-light border">{% translate "not set up yet" %}</span>{% endif %}</td>
+      <td>{{ row.user.email }}</td>
+      {% if not show_admins %}
+      <td>{{ row.user.matriculation_number|default:"–" }}</td>
+      <td>{% for contract, balance in row.current %}<div>{{ contract.description }} <span class="text-body-secondary small">({% translate "until" %} {{ contract.end_date|date:"SHORT_DATE_FORMAT" }})</span></div>{% empty %}<span class="text-body-secondary">–</span>{% endfor %}</td>
+      <td class="text-end">{% for contract, balance in row.current %}<div class="{{ balance.balance_minutes|sign_class }}">{{ balance.balance_minutes|signed_hm }} h</div>{% endfor %}</td>
+      {% endif %}
+    </tr>
+  {% empty %}
+    <tr><td colspan="5" class="text-body-secondary">{% translate "No users found." %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

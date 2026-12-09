@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% load i18n timefmt %}
+{% block title %}{% translate "Dashboard" %}{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-3">
+  <h1 class="h3 mb-0 me-auto">{% translate "Dashboard" %}</h1>
+  <a class="btn btn-primary" href="{% url 'week_current' %}">{% translate "Enter hours" %}</a>
+</div>
+<div class="row g-3 mb-4">
+  {% for contract, balance in cards %}
+    <div class="col-lg-6">{% include "includes/contract_card.html" %}</div>
+  {% empty %}
+    <p class="text-body-secondary">{% translate "You have no contracts yet." %}</p>
+  {% endfor %}
+</div>
+
+<h2 class="h4">{% translate "Working hours" %}</h2>
+{% for group in weeks %}
+<div class="card mb-3">
+  <div class="card-header d-flex align-items-center">
+    <a href="{% url 'week' group.year group.week %}" class="fw-semibold">{% blocktranslate with week=group.week year=group.year %}Week {{ week }}/{{ year }}{% endblocktranslate %}</a>
+    <span class="text-body-secondary small ms-2">{% translate "from" %} {{ group.monday|date:"SHORT_DATE_FORMAT" }}</span>
+    {% if group.locked %}<span class="ms-2" title="{% translate 'Exported and locked' %}">🔒</span>{% endif %}
+    <span class="ms-auto">{{ group.total|hm }} h</span>
+  </div>
+  <div class="table-responsive">
+  <table class="table table-sm mb-0 small">
+    <thead><tr>
+      <th>{% translate "Date" %}</th><th>{% translate "Contract" %}</th><th>{% translate "Start" %}</th><th>{% translate "Pause" %}</th>
+      <th>{% translate "End" %}</th><th class="text-end">{% translate "Duration" %}</th><th>{% translate "Comment" %}</th><th></th>
+    </tr></thead>
+    <tbody>
+    {% for e in group.entries %}
+      <tr>
+        <td>{{ e.date|date:"D" }} {{ e.date|date:"SHORT_DATE_FORMAT" }}</td>
+        <td>{{ e.contract.description }}</td>
+        <td>{{ e.start|time:"H:i" }}</td>
+        <td>{% if e.pause_start %}{{ e.pause_start|time:"H:i" }}–{{ e.pause_end|time:"H:i" }}{% endif %}</td>
+        <td>{{ e.end|time:"H:i" }}</td>
+        <td class="text-end">{{ e.duration_minutes|hm }}</td>
+        <td>{% if e.is_sick %}<span class="badge text-bg-warning">{% translate "sick" %}</span> {% endif %}{{ e.comment }}</td>
+        <td>{% if e.locked %}🔒{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% empty %}
+  <p class="text-body-secondary">{% translate "No hours entered yet." %}</p>
+{% endfor %}
+{% endblock %}

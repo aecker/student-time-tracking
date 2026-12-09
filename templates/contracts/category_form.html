@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Salary category" %}{% endblock %}
+{% block content %}
+<div class="row"><div class="col-lg-5">
+  <h1 class="h3 mb-4">{% translate "Salary category" %}</h1>
+  {% if category %}<p class="text-body-secondary">{% translate "Changing the hourly rate applies to all contracts in this category." %}</p>{% endif %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/form.html" %}
+    <button class="btn btn-primary">{% translate "Save" %}</button>
+    <a class="btn btn-link" href="{% url 'admin_settings' %}">{% translate "Cancel" %}</a>
+  </form>
+</div></div>
+{% endblock %}
