@@ -4,16 +4,16 @@ from django.contrib import messages
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import formats, timezone
 from django.utils.translation import gettext as _
 
 from accounts.models import User
-from contracts.models import Contract
+from contracts.calc import weekly_average_minutes
 from core.permissions import admin_required, student_required
 from exports import service as export_service
 
 from .balance import contract_balance
-from .forms import TemplateFormSet, TimeEntryForm, WeekFormSet
+from .forms import TemplateFormSet, WeekFormSet, cross_validate_templates
 from .models import TemplateBlock, TimeEntry
 from .weeks import parse_week, shift_week
 
@@ -107,25 +107,40 @@ def _week_page(request, person, year, week, admin_mode):
         return redirect(request.path)
 
     day_rows = []
+    add_days = []
     for day in days:
         forms = [f for f in formset.forms if f.day == day]
         forms.sort(key=lambda f: str(f["start"].value() or "99"))
-        new_form = TimeEntryForm(
-            prefix=formset.add_prefix("__prefix__"),
-            initial={"date": day},
-            **form_kwargs,
-        )
+        label = f"{formats.date_format(day, 'D')} {day:%d.%m.}"
+        addable = [
+            c
+            for c in week_contracts
+            if c.is_active_on(day) and (admin_mode or c.pk not in locked_ids)
+        ]
+        if addable:
+            add_days.append({"iso": day.isoformat(), "label": label})
         day_rows.append(
             {
                 "date": day,
+                "iso": day.isoformat(),
+                "label": label,
                 "forms": forms,
                 "fixed": [e for e in fixed if e.date == day],
-                "new_form": new_form,
-                "can_add": bool(new_form.contract_options(day)),
-                "has_contract": any(c.is_active_on(day) for c in week_contracts),
                 "errors": formset.day_errors.get(day, []),
             }
         )
+    add_contracts = [
+        {
+            "contract": c,
+            "days": " ".join(
+                d.isoformat()
+                for d in days
+                if c.is_active_on(d) and (admin_mode or c.pk not in locked_ids)
+            ),
+        }
+        for c in week_contracts
+    ]
+    add_contracts = [a for a in add_contracts if a["days"]]
 
     prev_week, next_week = shift_week(year, week, -1), shift_week(year, week, 1)
     if admin_mode:
@@ -146,6 +161,10 @@ def _week_page(request, person, year, week, admin_mode):
             "days": days,
             "week_contracts": week_contracts,
             "multi_contract": len(week_contracts) > 1,
+            "ncols": 11 if len(week_contracts) > 1 else 10,
+            "add_days": add_days,
+            "add_contracts": add_contracts,
+            "empty_form": formset.empty_form,
             "locked_contracts": [c for c in week_contracts if c.pk in locked_ids],
             "prev_url": nav(*prev_week),
             "next_url": nav(*next_week),
@@ -171,58 +190,58 @@ def admin_week_view(request, pk, year=None, week=None):
 
 @student_required
 def template_list(request):
+    """Weekly templates of all current and future contracts, edited on one page."""
     today = timezone.localdate()
-    contracts = request.user.contracts.filter(end_date__gte=today).order_by("start_date")
-    return render(request, "timesheets/template_list.html", {"contracts": contracts})
-
-
-@student_required
-def template_edit(request, contract_pk):
-    today = timezone.localdate()
-    contract = get_object_or_404(
-        Contract, pk=contract_pk, user=request.user, end_date__gte=today
-    )
-    others = TemplateBlock.objects.filter(
-        contract__user=request.user,
-        contract__start_date__lte=contract.end_date,
-        contract__end_date__gte=contract.start_date,
-    ).exclude(contract=contract)
-    formset = TemplateFormSet(
-        request.POST or None,
-        queryset=contract.template_blocks.all(),
-        other_blocks=others,
-        prefix="tpl",
-    )
-    if request.method == "POST" and formset.is_valid():
-        with transaction.atomic():
-            for obj in formset.save(commit=False):
-                obj.contract = contract
-                obj.save()
-            for obj in formset.deleted_objects:
-                obj.delete()
-        messages.success(request, _("Template saved. It applies to weeks that have not been pre-filled yet."))
-        return redirect("template_edit", contract_pk=contract.pk)
+    contracts = list(request.user.contracts.filter(end_date__gte=today).order_by("start_date"))
+    data = request.POST if request.method == "POST" else None
+    items = [
+        (
+            c,
+            TemplateFormSet(data, queryset=c.template_blocks.all(), prefix=f"tpl{c.pk}"),
+        )
+        for c in contracts
+    ]
+    if data is not None:
+        valid = all([fs.is_valid() for _c, fs in items])
+        if valid and cross_validate_templates(items):
+            with transaction.atomic():
+                for contract, formset in items:
+                    for obj in formset.save(commit=False):
+                        obj.contract = contract
+                        obj.save()
+                    for obj in formset.deleted_objects:
+                        obj.delete()
+            messages.success(
+                request, _("Templates saved. They apply to weeks that have not been pre-filled yet.")
+            )
+            return redirect("template_list")
+        messages.error(request, _("Please correct the errors below."))
 
     def weekday_of(form):
-        value = form["weekday"].value()
         try:
-            return int(value)
+            return int(form["weekday"].value())
         except (TypeError, ValueError):
             return None
 
-    weekdays = []
-    for num, label in TemplateBlock.WEEKDAYS:
-        weekdays.append(
+    sections = []
+    for contract, formset in items:
+        weekdays = [
             {
                 "num": num,
                 "label": label,
+                "tpl_id": f"tpl{contract.pk}-{num}",
                 "forms": [f for f in formset.forms if weekday_of(f) == num],
                 "new_form": formset.form(prefix=formset.add_prefix("__prefix__"), initial={"weekday": num}),
                 "errors": formset.day_errors.get(num, []),
             }
+            for num, label in TemplateBlock.WEEKDAYS
+        ]
+        sections.append(
+            {
+                "contract": contract,
+                "formset": formset,
+                "weekdays": weekdays,
+                "weekly_average": weekly_average_minutes(contract),
+            }
         )
-    return render(
-        request,
-        "timesheets/template_edit.html",
-        {"contract": contract, "formset": formset, "weekdays": weekdays},
-    )
+    return render(request, "timesheets/templates.html", {"sections": sections})

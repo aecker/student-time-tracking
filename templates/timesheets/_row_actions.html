@@ -1,0 +1,13 @@
+{% load i18n %}
+<td class="text-end text-nowrap">
+  {% if locked %}<span class="me-1" title="{% translate 'Exported and locked' %}">🔒</span>{% endif %}
+  {% if can_add %}<button type="button" class="btn btn-sm btn-outline-primary js-add-row" data-template="{{ tpl_id }}" title="{% translate 'Add block' %}" aria-label="{% translate 'Add block' %}">+</button>{% endif %}
+  {% if form %}
+    {% if form.instance.pk %}
+      <input type="checkbox" class="btn-check" id="{{ form.DELETE.auto_id }}" name="{{ form.DELETE.html_name }}" autocomplete="off" {% if form.DELETE.value %}checked{% endif %}>
+      <label class="btn btn-sm btn-outline-danger mb-0" for="{{ form.DELETE.auto_id }}" title="{% translate 'Delete' %}" aria-label="{% translate 'Delete' %}">🗑</label>
+    {% else %}
+      <button type="button" class="btn btn-sm btn-outline-secondary js-remove-row" title="{% translate 'Remove' %}" aria-label="{% translate 'Remove' %}">×</button>
+    {% endif %}
+  {% endif %}
+</td>

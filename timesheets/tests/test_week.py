@@ -128,18 +128,44 @@ def test_prefill_respects_contract_period(student, make_contract):
     assert TimeEntry.objects.get().date == date(2026, 12, 9)
 
 
+def template_payload(contract_rows):
+    """POST data for the templates page: {contract: [row dicts]} (all contracts on the page)."""
+    data = {}
+    for contract, rows in contract_rows.items():
+        initial = [r for r in rows if "id" in r]
+        data.update(rows_payload(rows, initial=len(initial), prefix=f"tpl{contract.pk}"))
+    return data
+
+
+def tpl_row(weekday, start, end, ps="", pe="", **extra):
+    return {"weekday": str(weekday), "start": start, "end": end, "pause_start": ps, "pause_end": pe, **extra}
+
+
 @pytest.mark.django_db
 def test_template_conflicts_with_other_contract(client, student, make_contract):
-    c1 = make_contract(student)
-    c2 = make_contract(student, description="Second")
-    TemplateBlock.objects.create(contract=c1, weekday=0, start=time(8), end=time(14))
+    c1 = make_contract(student, end=date(2099, 12, 31))
+    c2 = make_contract(student, end=date(2099, 12, 31), description="Second")
+    b1 = TemplateBlock.objects.create(contract=c1, weekday=0, start=time(8), end=time(14))
     client.force_login(student)
-    data = rows_payload([{"weekday": "0", "start": "14:30", "end": "19:30", "pause_start": "", "pause_end": ""}], prefix="tpl")
-    resp = client.post(f"/templates/{c2.pk}/", data)
-    assert resp.status_code == 200  # > 10h together
+    existing = tpl_row(0, "08:00", "14:00", id=str(b1.pk))
+    # together > 10 h on Monday -> rejected, nothing saved
+    resp = client.post("/templates/", template_payload({c1: [existing], c2: [tpl_row(0, "14:30", "19:30")]}))
+    assert resp.status_code == 200
     assert not c2.template_blocks.exists()
-    data = rows_payload([{"weekday": "0", "start": "14:30", "end": "17:00", "pause_start": "", "pause_end": ""}], prefix="tpl")
-    assert client.post(f"/templates/{c2.pk}/", data).status_code == 302
+    # changing both at once is checked with the new values: shorten c1, then c2 fits
+    data = template_payload({c1: [tpl_row(0, "08:00", "12:00", id=str(b1.pk))], c2: [tpl_row(0, "14:30", "19:30")]})
+    assert client.post("/templates/", data).status_code == 302
+    b1.refresh_from_db()
+    assert b1.end == time(12) and c2.template_blocks.count() == 1
+
+
+@pytest.mark.django_db
+def test_template_accepts_short_time_formats(client, student, make_contract):
+    c = make_contract(student, end=date(2099, 12, 31))
+    client.force_login(student)
+    resp = client.post("/templates/", template_payload({c: [tpl_row(2, "9:00", "12:30")]}))
+    assert resp.status_code == 302
+    assert c.template_blocks.get().start == time(9)
 
 
 @pytest.mark.django_db
@@ -148,7 +174,7 @@ def test_week_page_renders(client, student, make_contract):
     make_contract(student, description="Second")
     TemplateBlock.objects.create(contract=c, weekday=0, start=time(9), end=time(12))
     client.force_login(student)
-    for url in ["/templates/", f"/templates/{c.pk}/", "/account/"]:
+    for url in ["/templates/", "/account/"]:
         assert client.get(url).status_code == 200, url
     assert client.get(f"/week/{YEAR}/{WEEK}/").status_code == 200
     assert client.get("/dashboard/").status_code == 200

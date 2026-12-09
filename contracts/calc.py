@@ -2,7 +2,7 @@
 
 from calendar import monthrange
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 
 def iter_months(start: date, end: date):
@@ -36,3 +36,11 @@ def monthly_target_hours(contract, year: int, month: int) -> Decimal:
     return contract.hours_per_month * month_fraction(
         contract.start_date, contract.end_date, year, month
     )
+
+
+def weekly_average_minutes(contract, round_to: int = 5) -> int:
+    """Average weekly working time: hours total / number of weeks in the contract,
+    in minutes, rounded to `round_to` minutes."""
+    days = (contract.end_date - contract.start_date).days + 1
+    minutes = contract.hours_total * 60 / (Decimal(days) / 7)
+    return int((minutes / round_to).quantize(Decimal(1), rounding=ROUND_HALF_UP)) * round_to

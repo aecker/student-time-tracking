@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% load i18n timefmt %}
+{% block title %}{% translate "Weekly template" %}{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">{% translate "Weekly template" %}</h1>
+<p class="text-body-secondary small">{% translate "Each contract has its own weekly template. Every Friday at 16:00, next week's hours are pre-filled from it; you can change them afterwards. Changes here apply to weeks that have not been pre-filled yet." %}</p>
+
+{% if not sections %}
+  <p class="text-body-secondary">{% translate "You have no current contracts." %}</p>
+{% else %}
+<form method="post" class="js-track" novalidate>
+  {% csrf_token %}
+  {% for section in sections %}
+  <section class="card mb-4" data-week data-prefix="{{ section.formset.prefix }}" data-target-minutes="{{ section.weekly_average }}" data-start="{{ section.contract.start_date|date:'Y-m-d' }}" data-end="{{ section.contract.end_date|date:'Y-m-d' }}">
+    <div class="card-header">
+      <strong>{{ section.contract.description }}</strong>
+      <span class="text-body-secondary small ms-2">{{ section.contract.start_date|date:"SHORT_DATE_FORMAT" }} – {{ section.contract.end_date|date:"SHORT_DATE_FORMAT" }} · {{ section.contract.hours_per_month|hours }} {% translate "h/month" %}</span>
+    </div>
+    {{ section.formset.management_form }}
+    <div class="table-responsive">
+      <table class="table table-sm align-middle entries mb-0">
+        <thead class="small"><tr>
+          <th>{% translate "Day" %}</th>
+          <th>{% translate "Start" %}</th><th>{% translate "Pause start" %}</th><th>{% translate "Pause end" %}</th>
+          <th class="text-center">{% translate "Pause" %}</th><th>{% translate "End" %}</th><th class="text-center">{% translate "Duration" %}</th><th></th>
+        </tr></thead>
+        {% for day in section.weekdays %}
+        <tbody class="day-group" data-day="{{ day.num }}" data-template="{{ day.tpl_id }}">
+          {% for form in day.forms %}{% include "timesheets/_template_row.html" with label=day.label tpl_id=day.tpl_id ncols=8 %}{% endfor %}
+          {% if day.errors %}<tr class="table-danger day-error"><td colspan="8" class="small">{% for e in day.errors %}<div>{{ e }}</div>{% endfor %}</td></tr>{% endif %}
+        </tbody>
+        {% endfor %}
+      </table>
+    </div>
+    {% for day in section.weekdays %}
+    <template id="{{ day.tpl_id }}">{% include "timesheets/_template_row.html" with form=day.new_form label=day.label tpl_id=day.tpl_id ncols=8 %}</template>
+    {% endfor %}
+    <div class="card-footer d-flex flex-wrap align-items-center gap-3 small">
+      <span>{% translate "Template" %}: <strong class="js-week-total">0:00</strong> {% translate "h/week" %}</span>
+      <span>{% translate "Contract average" %}: <strong>{{ section.weekly_average|hm }}</strong> {% translate "h/week" %}</span>
+      <span class="js-week-diff"></span>
+      <button type="button" class="btn btn-sm btn-outline-primary ms-auto js-match-average" data-msg-no-room="{% translate 'Not enough room in the week for the full average. Please add the remaining time manually.' %}">{% translate "Match weekly average" %}</button>
+    </div>
+  </section>
+  {% endfor %}
+  <div class="d-flex align-items-center sticky-bottom bg-body py-2 border-top">
+    <span class="small text-body-secondary me-auto">{% translate "The contract average is hours total ÷ number of weeks in the contract, rounded to 5 minutes." %}</span>
+    <button class="btn btn-primary">{% translate "Save" %}</button>
+  </div>
+</form>
+{% endif %}
+{% endblock %}

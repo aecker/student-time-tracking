@@ -9,14 +9,23 @@ from django.utils.translation import gettext_lazy
 from contracts.models import Contract
 
 from .models import TemplateBlock, TimeEntry
-from .rules import validate_blocks, validate_day
+from .rules import Block, validate_blocks, validate_day
 
 
 class TimeInput(forms.TimeInput):
-    input_type = "time"
+    """Plain text field for HH:MM. Native time pickers look different in every
+    browser (Safari shows a grey default time); the JS normalises '930' etc."""
+
+    input_type = "text"
 
     def __init__(self, **kwargs):
-        attrs = {"class": "form-control form-control-sm", "step": 60}
+        attrs = {
+            "class": "form-control form-control-sm time-input",
+            "placeholder": "--:--",
+            "inputmode": "numeric",
+            "maxlength": 5,
+            "autocomplete": "off",
+        }
         super().__init__(format="%H:%M", attrs=attrs, **kwargs)
 
 
@@ -167,16 +176,17 @@ class TemplateBlockForm(_BlockFormMixin, forms.ModelForm):
 
 
 class BaseTemplateFormSet(BaseModelFormSet):
-    """Template blocks of one contract, checked per weekday together with the
-    templates of the user's other contracts that overlap in time."""
+    """Template blocks of one contract. Each weekday is checked on its own here;
+    `cross_validate_templates` then checks weekdays across contracts."""
 
-    def __init__(self, *args, other_blocks=(), **kwargs):
-        self.other_blocks = list(other_blocks)
+    def __init__(self, *args, **kwargs):
         self.day_errors = {}
+        self.blocks_by_day = {}
         super().__init__(*args, **kwargs)
 
     def clean(self):
         super().clean()
+        self.blocks_by_day = {}
         if any(self.errors):
             return
         by_day = defaultdict(list)
@@ -196,27 +206,70 @@ class BaseTemplateFormSet(BaseModelFormSet):
                 pause_end=data.get("pause_end"),
             ).as_block(ref=form)
             by_day[data["weekday"]].append(block)
-        for other in self.other_blocks:
-            by_day[other.weekday].append(other.as_block(ref=None))
+        self.blocks_by_day = dict(by_day)
 
         has_errors = False
         for weekday, blocks in by_day.items():
-            result = validate_blocks(blocks)
-            for ref, messages in result.block_errors.items():
-                has_errors = True
-                if ref is None:
-                    self.day_errors.setdefault(weekday, []).extend(
-                        _("Conflict with the template of another contract: %(msg)s") % {"msg": m}
-                        for m in messages
-                    )
-                else:
-                    for message in messages:
-                        ref.add_error(None, message)
-            if result.day_errors:
-                has_errors = True
-                self.day_errors.setdefault(weekday, []).extend(result.day_errors)
+            has_errors |= _apply_result(self, weekday, validate_blocks(blocks))
         if has_errors:
             raise forms.ValidationError(gettext_lazy("Please correct the errors below."))
+
+
+def _apply_result(formset, weekday, result, foreign=False) -> bool:
+    """Attach a validation result to the formset's forms and day errors."""
+    has_errors = False
+    for ref, messages in result.block_errors.items():
+        has_errors = True
+        if ref is None:
+            formset.day_errors.setdefault(weekday, []).extend(
+                _("Conflict with the template of another contract: %(msg)s") % {"msg": m}
+                for m in messages
+            )
+        else:
+            for message in messages:
+                ref.add_error(None, message)
+    if result.day_errors:
+        has_errors = True
+        messages = result.day_errors
+        if foreign:
+            messages = [
+                _("Together with the template of another contract: %(msg)s") % {"msg": m}
+                for m in messages
+            ]
+        formset.day_errors.setdefault(weekday, []).extend(messages)
+    return has_errors
+
+
+def cross_validate_templates(items) -> bool:
+    """Check each weekday of each contract's template together with the templates
+    of the user's other contracts that overlap in time.
+
+    `items` is a list of (contract, formset) whose formsets are already valid.
+    Returns True if everything is fine.
+    """
+    ok = True
+    for contract, formset in items:
+        others = [
+            other_fs
+            for other, other_fs in items
+            if other.pk != contract.pk
+            and other.start_date <= contract.end_date
+            and other.end_date >= contract.start_date
+        ]
+        if not others:
+            continue
+        for weekday in range(5):
+            own = formset.blocks_by_day.get(weekday, [])
+            foreign = [
+                Block(b.start, b.end, b.pause_start, b.pause_end, ref=None)
+                for other_fs in others
+                for b in other_fs.blocks_by_day.get(weekday, [])
+            ]
+            if not own or not foreign:
+                continue
+            if _apply_result(formset, weekday, validate_blocks(own + foreign), foreign=True):
+                ok = False
+    return ok
 
 
 TemplateFormSet = modelformset_factory(

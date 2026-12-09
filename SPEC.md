@@ -44,6 +44,8 @@ Checked per day across all of the user's contracts; the same rules apply to sick
 - One template per contract (blocks for Monday to Friday), checked with the same rules together with the templates of the user's other overlapping contracts.
 - Every Friday at 16:00, next week's entries are created from the templates (only days within the contract; days where the user already has entries are skipped). This happens once per contract and week. Users can then edit the pre-filled entries.
 - Template changes apply to weeks that have not been pre-filled yet.
+- All current and future contracts' templates are edited on one page. Each shows the template's weekly total and the contract's weekly average (hours total ÷ contract weeks, rounded to 5 minutes).
+- "Match weekly average" changes the end time of the last block until the totals match (shortening or removing blocks from the end if the template is too long). If the rules don't allow that, the remainder goes into new blocks on the following weekdays, starting at the same time, avoiding the user's other contracts' blocks.
 
 ## Balance
 - Per contract and month: target = hours/month × (contract days in month / days in month).

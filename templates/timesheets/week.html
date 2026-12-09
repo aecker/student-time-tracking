@@ -33,55 +33,72 @@
 {% if not week_contracts %}
   <p class="text-body-secondary">{% translate "No contract in this week." %}</p>
 {% else %}
-<form method="post" class="js-track" data-prefix="{{ formset.prefix }}" novalidate>
+<form method="post" class="js-track" data-prefix="{{ formset.prefix }}" data-week novalidate>
   {% csrf_token %}
   {{ formset.management_form }}
   {% if formset.non_form_errors %}<div class="alert alert-danger">{% for e in formset.non_form_errors %}{{ e }} {% endfor %}</div>{% endif %}
 
-  {% for day in day_rows %}
-  <div class="card mb-3" data-day="{{ day.date|date:'Y-m-d' }}">
-    <div class="card-header d-flex align-items-center">
-      <strong>{{ day.date|date:"l" }}, {{ day.date|date:"SHORT_DATE_FORMAT" }}</strong>
-      <span class="ms-auto small">{% translate "Total" %}: <span class="js-day-total fw-semibold">0:00</span> h</span>
-    </div>
-    {% if not day.has_contract %}
-      <div class="card-body py-2 small text-body-secondary">{% translate "No contract on this day." %}</div>
-    {% else %}
-      <div class="table-responsive">
-        <table class="table table-sm mb-0 entries">
-          <thead class="small"><tr>
-            {% if multi_contract %}<th>{% translate "Contract" %}</th>{% endif %}
-            <th>{% translate "Start" %}</th><th>{% translate "Pause start" %}</th><th>{% translate "Pause end" %}</th>
-            <th class="text-center">{% translate "Pause" %}</th><th>{% translate "End" %}</th>
-            <th class="text-center">{% translate "Duration" %}</th><th>{% translate "Comment" %}</th>
-            <th class="text-center">{% translate "Sick" %}</th><th></th>
-          </tr></thead>
-          <tbody id="rows-{{ day.date|date:'Y-m-d' }}">
-            {% for entry in day.fixed %}
-            <tr class="row-locked" data-fixed-minutes="{{ entry.duration_minutes }}">
-              {% if multi_contract %}<td class="small">{{ entry.contract.description }}</td>{% endif %}
-              <td>{{ entry.start|time:"H:i" }}</td><td>{{ entry.pause_start|time:"H:i" }}</td><td>{{ entry.pause_end|time:"H:i" }}</td>
-              <td class="text-center small">{% if entry.pause_start %}{{ entry.pause_minutes|hm }}{% endif %}</td>
-              <td>{{ entry.end|time:"H:i" }}</td><td class="text-center fw-semibold">{{ entry.duration_minutes|hm }}</td>
-              <td>{{ entry.comment }}</td><td class="text-center">{% if entry.is_sick %}✓{% endif %}</td><td class="text-end">🔒</td>
-            </tr>
-            {% endfor %}
-            {% for form in day.forms %}{% include "timesheets/_entry_row.html" %}{% endfor %}
-          </tbody>
-        </table>
-      </div>
-      {% if day.errors %}<div class="alert alert-danger rounded-0 mb-0 small">{% for e in day.errors %}<div>{{ e }}</div>{% endfor %}</div>{% endif %}
-      {% if day.can_add %}
-      <div class="card-footer py-1">
-        <button type="button" class="btn btn-sm btn-link js-add-row" data-template="tpl-{{ day.date|date:'Y-m-d' }}" data-target="rows-{{ day.date|date:'Y-m-d' }}">+ {% translate "Add block" %}</button>
-      </div>
-      <template id="tpl-{{ day.date|date:'Y-m-d' }}">{% include "timesheets/_entry_row.html" with form=day.new_form %}</template>
-      {% endif %}
-    {% endif %}
+  <div class="table-responsive">
+  <table class="table table-sm align-middle entries mb-2">
+    <thead class="small"><tr>
+      <th>{% translate "Day" %}</th>
+      {% if multi_contract %}<th>{% translate "Contract" %}</th>{% endif %}
+      <th>{% translate "Start" %}</th><th>{% translate "Pause start" %}</th><th>{% translate "Pause end" %}</th>
+      <th class="text-center">{% translate "Pause" %}</th><th>{% translate "End" %}</th>
+      <th class="text-center">{% translate "Duration" %}</th><th>{% translate "Comment" %}</th>
+      <th class="text-center">{% translate "Sick" %}</th><th></th>
+    </tr></thead>
+    {% for day in day_rows %}
+    <tbody class="day-group" data-day="{{ day.iso }}">
+      {% for entry in day.fixed %}
+      <tr class="row-locked" data-fixed-minutes="{{ entry.duration_minutes }}">
+        <td class="day-cell text-nowrap">{{ day.label }}<div class="js-day-total small text-body-secondary"></div></td>
+        {% if multi_contract %}<td class="small">{{ entry.contract.description }}</td>{% endif %}
+        <td>{{ entry.start|time:"H:i" }}</td><td>{{ entry.pause_start|time:"H:i" }}</td><td>{{ entry.pause_end|time:"H:i" }}</td>
+        <td class="text-center small">{% if entry.pause_start %}{{ entry.pause_minutes|hm }}{% endif %}</td>
+        <td>{{ entry.end|time:"H:i" }}</td><td class="text-center fw-semibold">{{ entry.duration_minutes|hm }}</td>
+        <td>{{ entry.comment }}</td><td class="text-center">{% if entry.is_sick %}✓{% endif %}</td>
+        {% include "timesheets/_row_actions.html" with form=None can_add=False locked=True %}
+      </tr>
+      {% endfor %}
+      {% for form in day.forms %}{% include "timesheets/_entry_row.html" with label=day.label can_add=False %}{% endfor %}
+      {% if day.errors %}<tr class="table-danger day-error"><td colspan="{{ ncols }}" class="small">{% for e in day.errors %}<div>{{ e }}</div>{% endfor %}</td></tr>{% endif %}
+    </tbody>
+    {% endfor %}
+    <tbody class="js-empty-hint"><tr><td colspan="{{ ncols }}" class="small text-body-secondary">{% translate "No hours entered for this week yet." %}</td></tr></tbody>
+  </table>
   </div>
-  {% endfor %}
+  {% if add_days %}
+  <button type="button" class="btn btn-sm btn-outline-primary js-add-entry" data-template="tpl-new-entry">+ {% translate "Add row" %}</button>
+  <template id="tpl-new-entry">
+    <tr data-row>
+      <td class="day-cell">
+        <select name="{{ empty_form.prefix }}-date" class="form-select form-select-sm js-day-select" aria-label="{% translate 'Day' %}">
+          {% for d in add_days %}<option value="{{ d.iso }}">{{ d.label }}</option>{% endfor %}
+        </select>
+        <div class="js-day-total small text-body-secondary"></div>
+      </td>
+      {% if multi_contract %}
+      <td>
+        <select name="{{ empty_form.prefix }}-contract" class="form-select form-select-sm js-contract-select" aria-label="{% translate 'Contract' %}">
+          {% for a in add_contracts %}<option value="{{ a.contract.pk }}" data-days="{{ a.days }}">{{ a.contract.description }}</option>{% endfor %}
+        </select>
+      </td>
+      {% endif %}
+      <td>{{ empty_form.id }}{% if not multi_contract %}<input type="hidden" name="{{ empty_form.prefix }}-contract" value="{{ add_contracts.0.contract.pk }}">{% endif %}{{ empty_form.start }}</td>
+      <td>{{ empty_form.pause_start }}</td>
+      <td>{{ empty_form.pause_end }}</td>
+      <td class="js-pause text-center small text-body-secondary"></td>
+      <td>{{ empty_form.end }}</td>
+      <td class="js-duration text-center fw-semibold"></td>
+      <td class="comment-cell">{{ empty_form.comment }}</td>
+      <td class="text-center">{{ empty_form.is_sick }}</td>
+      <td class="text-end"><button type="button" class="btn btn-sm btn-outline-secondary js-remove-row" title="{% translate 'Remove' %}" aria-label="{% translate 'Remove' %}">×</button></td>
+    </tr>
+  </template>
+  {% endif %}
 
-  <div class="d-flex align-items-center sticky-bottom bg-body py-2 border-top">
+  <div class="d-flex align-items-center sticky-bottom bg-body py-2 mt-2 border-top">
     <div class="me-auto">{% translate "Week total" %}: <strong class="js-week-total">0:00</strong> h</div>
     <button class="btn btn-primary">{% translate "Save" %}</button>
   </div>

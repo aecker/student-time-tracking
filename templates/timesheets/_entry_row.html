@@ -1,5 +1,6 @@
 {% load i18n %}
 <tr data-row>
+  <td class="day-cell text-nowrap">{{ label }}<div class="js-day-total small text-body-secondary"></div></td>
   {% if multi_contract %}
   <td>
     {% if form.single_contract %}<span class="small">{{ form.single_contract.description }}</span>{% else %}{{ form.contract }}{% endif %}
@@ -13,18 +14,10 @@
   <td class="js-duration text-center fw-semibold"></td>
   <td class="comment-cell">{{ form.comment }}</td>
   <td class="text-center">{{ form.is_sick }}</td>
-  <td class="text-end">
-    {% if form.instance.pk %}
-      <label class="btn btn-sm btn-outline-danger mb-0 text-nowrap" title="{% translate 'Delete' %}">
-        <input type="checkbox" name="{{ form.DELETE.html_name }}" class="form-check-input me-1" {% if form.DELETE.value %}checked{% endif %}>{% translate "Delete" %}
-      </label>
-    {% else %}
-      <button type="button" class="btn btn-sm btn-outline-secondary js-remove-row" title="{% translate 'Remove' %}">×</button>
-    {% endif %}
-  </td>
+  {% include "timesheets/_row_actions.html" %}
 </tr>
 {% if form.errors %}
-<tr class="table-danger"><td colspan="{% if multi_contract %}10{% else %}9{% endif %}" class="small">
+<tr class="table-danger row-error"><td colspan="{{ ncols }}" class="small">
   {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
   {% for f in form %}{% for error in f.errors %}<div>{{ f.label }}: {{ error }}</div>{% endfor %}{% endfor %}
 </td></tr>

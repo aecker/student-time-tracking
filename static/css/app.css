@@ -1,6 +1,11 @@
-.entries input[type="time"] { min-width: 6.5rem; }
+.entries .time-input { width: 4.75rem; font-variant-numeric: tabular-nums; }
+.entries .js-day-select { min-width: 7.5rem; }
 .entries .comment-cell { min-width: 12rem; }
 .entries td, .entries th { vertical-align: middle; }
 .row-deleted td { opacity: .45; text-decoration: line-through; }
 .row-locked td { color: var(--bs-secondary-color); }
 .js-duration { font-variant-numeric: tabular-nums; }
+.entries > tbody.day-group { border-top: 2px solid var(--bs-border-color); }
+.entries .day-cell { font-weight: 600; width: 1%; }
+.entries tbody.day-group tr[data-row] ~ tr[data-row] .day-cell,
+.entries tbody.day-group tr[data-fixed-minutes] ~ tr[data-row] .day-cell { color: var(--bs-secondary-color); font-weight: 400; }
