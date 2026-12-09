@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 14:50+0100\n"
+"POT-Creation-Date: 2026-12-09 14:55+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -111,7 +111,7 @@ msgstr ""
 "Benutzer angelegt. Die Anmeldung erfolgt mit der E-Mail-Adresse und dem "
 "Anfangspasswort."
 
-#: accounts/views.py:153 timesheets/views.py:100
+#: accounts/views.py:153 timesheets/views.py:103
 msgid "Saved."
 msgstr "Gespeichert."
 
@@ -318,8 +318,8 @@ msgid "Supervisor"
 msgstr "Betreuer/in"
 
 #: exports/pdf.py:70 templates/exports/week_list.html:32
-#: templates/timesheets/dashboard.html:28 templates/timesheets/week.html:45
-#: templates/timesheets/week.html:83
+#: templates/timesheets/dashboard.html:28 templates/timesheets/week.html:53
+#: templates/timesheets/week.html:91
 msgid "Contract"
 msgstr "Vertrag"
 
@@ -333,12 +333,12 @@ msgid "Date"
 msgstr "Datum"
 
 #: exports/pdf.py:85 templates/timesheets/dashboard.html:28
-#: templates/timesheets/templates.html:24 templates/timesheets/week.html:46
+#: templates/timesheets/templates.html:23 templates/timesheets/week.html:54
 msgid "Start"
 msgstr "Beginn"
 
 #: exports/pdf.py:86 templates/timesheets/dashboard.html:28
-#: templates/timesheets/templates.html:25 templates/timesheets/week.html:47
+#: templates/timesheets/templates.html:24 templates/timesheets/week.html:55
 msgid "Pause"
 msgstr "Pause"
 
@@ -347,21 +347,21 @@ msgid "Pause (h)"
 msgstr "Pause (Std.)"
 
 #: exports/pdf.py:88 templates/timesheets/dashboard.html:29
-#: templates/timesheets/templates.html:25 templates/timesheets/week.html:47
+#: templates/timesheets/templates.html:24 templates/timesheets/week.html:55
 msgid "End"
 msgstr "Ende"
 
 #: exports/pdf.py:89 templates/timesheets/dashboard.html:29
-#: templates/timesheets/templates.html:25 templates/timesheets/week.html:48
+#: templates/timesheets/templates.html:24 templates/timesheets/week.html:56
 msgid "Duration"
 msgstr "Dauer"
 
-#: exports/pdf.py:90 templates/timesheets/week.html:49
+#: exports/pdf.py:90 templates/timesheets/week.html:57
 msgid "Sick"
 msgstr "Krank"
 
 #: exports/pdf.py:91 templates/timesheets/dashboard.html:29
-#: templates/timesheets/week.html:48
+#: templates/timesheets/week.html:56
 msgid "Comment"
 msgstr "Kommentar"
 
@@ -399,7 +399,7 @@ msgstr "Persönliche Daten"
 #: templates/accounts/admin_user_form.html:10 templates/accounts/setup.html:11
 #: templates/contracts/category_form.html:10
 #: templates/contracts/contract_form.html:28
-#: templates/timesheets/templates.html:48 templates/timesheets/week.html:103
+#: templates/timesheets/templates.html:47 templates/timesheets/week.html:111
 msgid "Save"
 msgstr "Speichern"
 
@@ -788,7 +788,7 @@ msgstr "Exportiert und gesperrt"
 msgid "Add block"
 msgstr "Zeitblock hinzufügen"
 
-#: templates/timesheets/_row_actions.html:10 templates/timesheets/week.html:96
+#: templates/timesheets/_row_actions.html:10 templates/timesheets/week.html:104
 msgid "Remove"
 msgstr "Entfernen"
 
@@ -822,7 +822,11 @@ msgid ""
 "Each contract has its own weekly template. Every Friday at 16:00, next "
 "week's hours are pre-filled from it; you can change them afterwards. Changes "
 "here apply to weeks that have not been pre-filled yet."
-msgstr "Jeder Vertrag hat eine eigene Wochenvorlage. Jeden Freitag um 16:00 Uhr werden daraus die Stunden der nächsten Woche vorausgefüllt; Sie können sie danach ändern. Änderungen hier gelten für Wochen, die noch nicht vorausgefüllt wurden."
+msgstr ""
+"Jeder Vertrag hat eine eigene Wochenvorlage. Jeden Freitag um 16:00 Uhr "
+"werden daraus die Stunden der nächsten Woche vorausgefüllt; Sie können sie "
+"danach ändern. Änderungen hier gelten für Wochen, die noch nicht "
+"vorausgefüllt wurden."
 
 #: templates/timesheets/templates.html:8
 msgid "You have no current contracts."
@@ -832,47 +836,51 @@ msgstr "Sie haben keine aktuellen Verträge."
 msgid "h/month"
 msgstr "Std./Monat"
 
-#: templates/timesheets/templates.html:23 templates/timesheets/week.html:44
-#: templates/timesheets/week.html:76
+#: templates/timesheets/templates.html:22 templates/timesheets/week.html:52
+#: templates/timesheets/week.html:84
 msgid "Day"
 msgstr "Tag"
 
-#: templates/timesheets/templates.html:24 templates/timesheets/week.html:46
+#: templates/timesheets/templates.html:23 templates/timesheets/week.html:54
 msgid "Pause start"
 msgstr "Pause von"
 
-#: templates/timesheets/templates.html:24 templates/timesheets/week.html:46
+#: templates/timesheets/templates.html:23 templates/timesheets/week.html:54
 msgid "Pause end"
 msgstr "Pause bis"
 
-#: templates/timesheets/templates.html:39
+#: templates/timesheets/templates.html:38
 msgid "Template"
 msgstr "Vorlage"
 
+#: templates/timesheets/templates.html:38
 #: templates/timesheets/templates.html:39
-#: templates/timesheets/templates.html:40
 msgid "h/week"
 msgstr "Std./Woche"
 
-#: templates/timesheets/templates.html:40
+#: templates/timesheets/templates.html:39
 msgid "Contract average"
 msgstr "Vertragsdurchschnitt"
 
-#: templates/timesheets/templates.html:42
+#: templates/timesheets/templates.html:41
 msgid ""
 "Not enough room in the week for the full average. Please add the remaining "
 "time manually."
-msgstr "In der Woche ist nicht genug Platz für den vollen Durchschnitt. Bitte tragen Sie die restliche Zeit selbst ein."
+msgstr ""
+"In der Woche ist nicht genug Platz für den vollen Durchschnitt. Bitte tragen "
+"Sie die restliche Zeit selbst ein."
 
-#: templates/timesheets/templates.html:42
+#: templates/timesheets/templates.html:41
 msgid "Match weekly average"
 msgstr "An Wochendurchschnitt anpassen"
 
-#: templates/timesheets/templates.html:47
+#: templates/timesheets/templates.html:46
 msgid ""
 "The contract average is hours total ÷ number of weeks in the contract, "
 "rounded to 5 minutes."
-msgstr "Der Vertragsdurchschnitt ist: Stunden gesamt ÷ Anzahl der Wochen im Vertrag, gerundet auf 5 Minuten."
+msgstr ""
+"Der Vertragsdurchschnitt ist: Stunden gesamt ÷ Anzahl der Wochen im Vertrag, "
+"gerundet auf 5 Minuten."
 
 #: templates/timesheets/week.html:2
 msgid "Week"
@@ -899,23 +907,33 @@ msgstr "Exportiert und gesperrt:"
 msgid "Please contact an administrator for corrections."
 msgstr "Für Korrekturen wenden Sie sich bitte an einen Admin."
 
-#: templates/timesheets/week.html:34
+#: templates/timesheets/week.html:36
+msgid ""
+"This week has not been filled from your weekly template yet. Days that "
+"already have hours stay as they are."
+msgstr "Diese Woche wurde noch nicht aus Ihrer Wochenvorlage befüllt. Tage, an denen schon Stunden eingetragen sind, bleiben unverändert."
+
+#: templates/timesheets/week.html:37
+msgid "Fill from template"
+msgstr "Aus Vorlage befüllen"
+
+#: templates/timesheets/week.html:42
 msgid "No contract in this week."
 msgstr "Kein Vertrag in dieser Woche."
 
-#: templates/timesheets/week.html:68
+#: templates/timesheets/week.html:76
 msgid "No hours entered for this week yet."
 msgstr "Für diese Woche sind noch keine Stunden eingetragen."
 
-#: templates/timesheets/week.html:72
+#: templates/timesheets/week.html:80
 msgid "Add row"
 msgstr "Zeile hinzufügen"
 
-#: templates/timesheets/week.html:102
+#: templates/timesheets/week.html:110
 msgid "Week total"
 msgstr "Summe der Woche"
 
-#: templates/timesheets/week.html:106
+#: templates/timesheets/week.html:114
 msgid ""
 "Rules: Monday to Friday, between 08:00 and 20:00, at most 10 hours per day. "
 "More than 6 hours require 30 minutes of break, more than 9 hours 45 minutes "
@@ -938,7 +956,7 @@ msgstr "Diese Woche wurde exportiert und kann nicht mehr geändert werden."
 msgid "Invalid date."
 msgstr "Ungültiges Datum."
 
-#: timesheets/forms.py:157 timesheets/forms.py:215 timesheets/views.py:218
+#: timesheets/forms.py:157 timesheets/forms.py:215 timesheets/views.py:246
 msgid "Please correct the errors below."
 msgstr "Bitte korrigieren Sie die Fehler unten."
 
@@ -1062,7 +1080,7 @@ msgstr ""
 msgid "No work is allowed on weekends."
 msgstr "Am Wochenende darf nicht gearbeitet werden."
 
-#: timesheets/views.py:104
+#: timesheets/views.py:107
 #, python-format
 msgid ""
 "The timesheet for “%(contract)s” was exported again as version %(version)d."
@@ -1070,9 +1088,24 @@ msgstr ""
 "Der Stundenzettel für „%(contract)s“ wurde erneut als Version %(version)d "
 "exportiert."
 
-#: timesheets/views.py:215
+#: timesheets/views.py:197
+#, python-format
+msgid "%(count)d block was added from the template."
+msgid_plural "%(count)d blocks were added from the template."
+msgstr[0] "%(count)d Block wurde aus der Vorlage übernommen."
+msgstr[1] "%(count)d Blöcke wurden aus der Vorlage übernommen."
+
+#: timesheets/views.py:206
+msgid ""
+"Nothing was added from the template. Days that already have hours are left "
+"as they are."
+msgstr "Aus der Vorlage wurde nichts übernommen. Tage, an denen schon Stunden eingetragen sind, bleiben unverändert."
+
+#: timesheets/views.py:243
 msgid "Templates saved. They apply to weeks that have not been pre-filled yet."
-msgstr "Vorlagen gespeichert. Sie gelten für Wochen, die noch nicht vorausgefüllt wurden."
+msgstr ""
+"Vorlagen gespeichert. Sie gelten für Wochen, die noch nicht vorausgefüllt "
+"wurden."
 
 #~ msgid ""
 #~ "Changes apply to weeks that have not been pre-filled yet (pre-filling "

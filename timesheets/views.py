@@ -3,9 +3,11 @@ from collections import OrderedDict
 from django.contrib import messages
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 from django.urls import reverse
 from django.utils import formats, timezone
 from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
 
 from accounts.models import User
 from contracts.calc import weekly_average_minutes
@@ -15,6 +17,7 @@ from exports import service as export_service
 from .balance import contract_balance
 from .forms import TemplateFormSet, WeekFormSet, cross_validate_templates
 from .models import TemplateBlock, TimeEntry
+from .prefill import prefill_pending, prefill_week
 from .weeks import parse_week, shift_week
 
 
@@ -166,6 +169,7 @@ def _week_page(request, person, year, week, admin_mode):
             "add_contracts": add_contracts,
             "empty_form": formset.empty_form,
             "locked_contracts": [c for c in week_contracts if c.pk in locked_ids],
+            "can_prefill": not admin_mode and prefill_pending(week_contracts, year, week, locked_ids),
             "prev_url": nav(*prev_week),
             "next_url": nav(*next_week),
             "today_url": nav(*today.isocalendar()[:2]),
@@ -178,6 +182,30 @@ def week_view(request, year=None, week=None):
     if year is None:
         year, week = timezone.localdate().isocalendar()[:2]
     return _week_page(request, request.user, year, week, admin_mode=False)
+
+
+@student_required
+@require_POST
+def week_prefill(request, year, week):
+    """Fill a week from the templates by hand, if the Friday job has not done it yet."""
+    parse_week(year, week)  # 404 for invalid weeks
+    created = prefill_week(year, week, user=request.user)
+    if created:
+        messages.success(
+            request,
+            ngettext(
+                "%(count)d block was added from the template.",
+                "%(count)d blocks were added from the template.",
+                created,
+            )
+            % {"count": created},
+        )
+    else:
+        messages.info(
+            request,
+            _("Nothing was added from the template. Days that already have hours are left as they are."),
+        )
+    return redirect("week", year=year, week=week)
 
 
 @admin_required

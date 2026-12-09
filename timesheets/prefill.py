@@ -7,21 +7,27 @@ from django.db import IntegrityError, transaction
 
 from exports.service import contracts_in_week, locked_contract_ids, week_days
 
-from .models import TimeEntry, WeekPrefill
+from .models import TemplateBlock, TimeEntry, WeekPrefill
 from .rules import validate_day
 
 logger = logging.getLogger(__name__)
 
 
-def prefill_week(iso_year: int, iso_week: int) -> int:
+def prefill_week(iso_year: int, iso_week: int, user=None) -> int:
     """Apply templates to the given ISO week. Returns the number of entries created.
+
+    With `user`, only that user's contracts are filled (the "fill from template"
+    button on the week page); otherwise everyone's (the Friday job).
 
     Runs at most once per contract and week (guarded by WeekPrefill). Only days
     within the contract are filled, and days where the user already has entries
     (from before this run) are skipped.
     """
     days = week_days(iso_year, iso_week)
-    contracts = list(contracts_in_week(iso_year, iso_week).prefetch_related("template_blocks"))
+    contracts = contracts_in_week(iso_year, iso_week)
+    if user is not None:
+        contracts = contracts.filter(user=user)
+    contracts = list(contracts.prefetch_related("template_blocks"))
     locked = locked_contract_ids([c.pk for c in contracts], iso_year, iso_week)
 
     by_user = defaultdict(list)
@@ -67,3 +73,15 @@ def prefill_week(iso_year: int, iso_week: int) -> int:
                 entry.save()
                 created += 1
     return created
+
+
+def prefill_pending(contracts, iso_year: int, iso_week: int, locked_ids) -> bool:
+    """True if one of these contracts has a template and this week has not been
+    pre-filled for it yet (and is not locked)."""
+    done = set(
+        WeekPrefill.objects.filter(
+            contract__in=contracts, iso_year=iso_year, iso_week=iso_week
+        ).values_list("contract_id", flat=True)
+    )
+    candidates = [c.pk for c in contracts if c.pk not in done and c.pk not in locked_ids]
+    return TemplateBlock.objects.filter(contract_id__in=candidates).exists()

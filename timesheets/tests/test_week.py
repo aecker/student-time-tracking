@@ -179,3 +179,36 @@ def test_week_page_renders(client, student, make_contract):
     assert client.get(f"/week/{YEAR}/{WEEK}/").status_code == 200
     assert client.get("/dashboard/").status_code == 200
     assert client.get("/week/2026/60/").status_code == 404
+
+
+@pytest.mark.django_db
+def test_fill_from_template_button(client, student, admin_user, make_contract):
+    c = make_contract(student)
+    TemplateBlock.objects.create(contract=c, weekday=0, start=time(9), end=time(12))
+    other = make_contract(admin_user.__class__.objects.create_user(email="o@example.org", password="x"))
+    TemplateBlock.objects.create(contract=other, weekday=0, start=time(9), end=time(12))
+    client.force_login(student)
+    url = f"/week/{YEAR}/{WEEK}/"
+    assert "Fill from template" in client.get(url).content.decode()
+
+    resp = client.post(url + "prefill/")
+    assert resp.status_code == 302
+    assert TimeEntry.objects.get(contract=c).date == MONDAY
+    assert not TimeEntry.objects.filter(contract=other).exists()  # only the own contracts
+    assert "Fill from template" not in client.get(url).content.decode()
+    # the Friday job later does not fill it again
+    assert prefill_week(YEAR, WEEK) == 1  # only the other user's contract
+    assert TimeEntry.objects.filter(contract=c).count() == 1
+
+
+@pytest.mark.django_db
+def test_fill_from_template_hidden_without_template_or_when_locked(client, student, admin_user, make_contract):
+    c = make_contract(student)
+    client.force_login(student)
+    url = f"/week/{YEAR}/{WEEK}/"
+    assert "Fill from template" not in client.get(url).content.decode()  # no template
+    TemplateBlock.objects.create(contract=c, weekday=0, start=time(9), end=time(12))
+    export_week(c, YEAR, WEEK, by=admin_user)
+    assert "Fill from template" not in client.get(url).content.decode()  # locked
+    client.post(url + "prefill/")
+    assert not TimeEntry.objects.exists()

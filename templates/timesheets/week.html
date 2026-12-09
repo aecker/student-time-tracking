@@ -30,6 +30,14 @@
 </div>
 {% endif %}
 
+{% if can_prefill %}
+<form method="post" action="{% url 'week_prefill' year week %}" class="alert alert-light border d-flex flex-wrap align-items-center gap-2 small py-2">
+  {% csrf_token %}
+  <span class="me-auto">{% translate "This week has not been filled from your weekly template yet. Days that already have hours stay as they are." %}</span>
+  <button class="btn btn-sm btn-outline-primary">{% translate "Fill from template" %}</button>
+</form>
+{% endif %}
+
 {% if not week_contracts %}
   <p class="text-body-secondary">{% translate "No contract in this week." %}</p>
 {% else %}

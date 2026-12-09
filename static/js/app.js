@@ -371,7 +371,11 @@
     if (event.target.closest("form.js-track")) dirty = true;
     recalc();
   });
-  document.addEventListener("submit", function () { dirty = false; });
+  // Saving the tracked form clears the unsaved-changes flag; other forms (e.g.
+  // "fill from template") leave it, so the browser still warns about losing edits.
+  document.addEventListener("submit", function (event) {
+    if (event.target.classList.contains("js-track")) dirty = false;
+  });
   window.addEventListener("beforeunload", function (event) {
     if (dirty) { event.preventDefault(); event.returnValue = ""; }
   });
